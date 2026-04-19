@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>02 — الخطة التسويقية | HBS Creator Partnership</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#C8962A;--gold-light:#F0C060;--gold-dim:rgba(200,150,42,0.15);
+  --dark:#0F0F0F;--dark2:#141414;--dark3:#1C1C1C;
+  --surface:#222;--surface2:#2A2A2A;
+  --text:#F0EDE6;--muted:#8A8580;--border:rgba(200,150,42,0.18);
+  --red:#DC2626;--green:#16A34A;--blue:#2563EB;
+}
+body{font-family:'Cairo',sans-serif;background:var(--dark);color:var(--text)}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:0}
+nav{position:sticky;top:0;z-index:100;background:rgba(15,15,15,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:60px}
+.nav-brand{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--gold);text-decoration:none}
+.nav-links{display:flex;gap:4px}
+.nav-link{padding:6px 14px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:600;color:var(--muted);transition:all .2s}
+.nav-link:hover{color:var(--text);background:var(--surface)}
+.nav-link.active{color:var(--gold);background:var(--gold-dim)}
+.nav-home{font-size:13px;color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:6px;padding:6px 14px;border-radius:8px;transition:all .2s;border:1px solid var(--border)}
+.nav-home:hover{color:var(--text);border-color:var(--gold)}
+.page{max-width:1100px;margin:0 auto;padding:60px 40px 100px;position:relative;z-index:1}
+.page-hero{margin-bottom:64px;padding-bottom:48px;border-bottom:1px solid var(--border)}
+.doc-num{font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.doc-num::after{content:'';flex:1;height:1px;background:var(--border)}
+.page-title{font-family:'Playfair Display',serif;font-size:clamp(36px,5vw,60px);font-weight:900;line-height:1.1;margin-bottom:20px}
+.page-title span{color:var(--gold)}
+.page-intro{font-size:16px;color:var(--muted);line-height:1.9;max-width:700px}
+.section{margin-bottom:64px}
+.sec-label{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.sec-title{font-size:26px;font-weight:700;margin-bottom:6px}
+.sec-desc{font-size:14px;color:var(--muted);margin-bottom:28px;line-height:1.8}
+hr{border:none;border-top:1px solid var(--border);margin:48px 0}
+
+/* PILLARS */
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.pillar{background:var(--dark2);border:1px solid var(--border);border-radius:14px;padding:20px;position:relative;overflow:hidden}
+.pillar::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.pillar.p1::before{background:var(--red)}
+.pillar.p2::before{background:var(--blue)}
+.pillar.p3::before{background:var(--green)}
+.pillar.p4::before{background:var(--gold)}
+.pillar-icon{font-size:28px;margin-bottom:10px}
+.pillar-name{font-size:14px;font-weight:700;margin-bottom:8px}
+.pillar-why{font-size:12px;color:var(--gold);font-weight:600;margin-bottom:8px}
+.pillar-examples{list-style:none;display:flex;flex-direction:column;gap:5px}
+.pillar-examples li{font-size:12px;color:var(--muted);padding-right:10px;position:relative;line-height:1.5}
+.pillar-examples li::before{content:'•';position:absolute;right:0;color:var(--gold)}
+
+/* HOOKS */
+.hooks-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.hook-card{background:var(--dark3);border:1px solid var(--border);border-radius:14px;padding:20px}
+.hook-type{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.hook-text{font-size:16px;font-weight:700;color:var(--gold-light);line-height:1.6;background:rgba(200,150,42,0.06);border-radius:10px;padding:14px;border-right:3px solid var(--gold)}
+.hook-why{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.7}
+
+/* AD CAMPAIGNS */
+.campaign{background:var(--dark2);border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:16px;position:relative;overflow:hidden}
+.camp-header{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.camp-num{width:44px;height:44px;border-radius:12px;background:var(--gold);color:var(--dark);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;flex-shrink:0}
+.camp-title{font-size:18px;font-weight:700}
+.camp-period{font-size:12px;color:var(--muted);background:var(--surface2);padding:3px 12px;border-radius:20px;margin-right:auto}
+.camp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.camp-field{background:var(--dark3);border-radius:10px;padding:14px}
+.cf-label{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.cf-val{font-size:13px;font-weight:600;line-height:1.7}
+.cf-val.gold{color:var(--gold)}
+.camp-budget{margin-top:16px;padding:14px 20px;background:rgba(200,150,42,0.07);border-radius:10px;border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.budget-label{font-size:13px;color:var(--muted)}
+.budget-val{font-size:18px;font-weight:700;color:var(--gold)}
+
+/* CHANNELS */
+.channels-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+.channel-block{background:var(--dark2);border:1px solid var(--border);border-radius:14px;padding:22px}
+.ch-header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.ch-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.ch-name{font-size:15px;font-weight:700}
+.ch-items{display:flex;flex-direction:column;gap:8px}
+.ch-item{font-size:13px;color:var(--muted);display:flex;align-items:flex-start;gap:8px;line-height:1.6}
+.ch-item::before{content:'←';color:var(--gold);flex-shrink:0;font-weight:700}
+
+/* DM SCRIPTS */
+.dm-block{background:var(--dark2);border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:16px}
+.dm-header{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.dm-platform{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 14px;border-radius:20px}
+.dm-platform.ig{background:rgba(228,64,95,0.12);color:#F472B6}
+.dm-platform.li{background:rgba(10,102,194,0.12);color:#60A5FA}
+.dm-platform.tiktok{background:rgba(255,255,255,0.06);color:var(--text)}
+.dm-title{font-size:16px;font-weight:700}
+.dm-notes{font-size:12px;color:var(--muted);margin-bottom:12px;padding:10px 14px;background:rgba(200,150,42,0.06);border-radius:8px;line-height:1.7}
+.dm-message{background:var(--dark3);border-radius:12px 12px 4px 12px;padding:20px 24px;font-size:14px;line-height:2;color:var(--text);border:1px solid rgba(255,255,255,0.05)}
+.dm-message .highlight{color:var(--gold);font-weight:600}
+.dm-followup{background:var(--dark3);border-radius:4px 12px 12px 12px;padding:16px 20px;font-size:13px;line-height:1.8;color:var(--muted);margin-top:8px;border:1px solid rgba(255,255,255,0.04)}
+.dm-followup strong{color:var(--text)}
+.dm-meta{display:flex;gap:12px;margin-top:14px}
+.dm-meta-item{font-size:12px;color:var(--muted);background:var(--surface2);padding:5px 12px;border-radius:8px}
+
+/* CONTENT CALENDAR */
+.week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:24px}
+.day-card{background:var(--dark3);border:1px solid var(--border);border-radius:10px;padding:10px;text-align:center}
+.day-name{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.day-content{font-size:11px;color:var(--text);line-height:1.5}
+.day-type{font-size:10px;font-weight:700;margin-top:4px}
+.type-pain{color:var(--red)}
+.type-auth{color:#60A5FA}
+.type-proof{color:#4ADE80}
+.type-drama{color:var(--gold)}
+.type-rest{color:var(--muted)}
+
+/* OUTREACH SYSTEM */
+.outreach-table{width:100%;border-collapse:collapse;border-radius:14px;overflow:hidden;border:1px solid var(--border)}
+.outreach-table th{background:var(--dark3);padding:14px 20px;text-align:right;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border)}
+.outreach-table td{padding:14px 20px;border-bottom:1px solid rgba(255,255,255,0.04);font-size:13px;vertical-align:top;line-height:1.7}
+.outreach-table tr:last-child td{border-bottom:none}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.badge-gold{background:var(--gold-dim);color:var(--gold)}
+.badge-blue{background:rgba(37,99,235,0.12);color:#60A5FA}
+.badge-green{background:rgba(22,163,74,0.1);color:#4ADE80}
+.badge-red{background:rgba(220,38,38,0.1);color:#F87171}
+
+/* RETARGETING */
+.retarget-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:24px}
+.rt-step{background:var(--dark3);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center;position:relative}
+.rt-step::after{content:'←';position:absolute;left:-14px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:16px;font-weight:700}
+.rt-step:first-child::after{display:none}
+.rt-icon{font-size:24px;margin-bottom:8px}
+.rt-label{font-size:12px;font-weight:700;margin-bottom:4px}
+.rt-desc{font-size:11px;color:var(--muted);line-height:1.5}
+
+/* FOMO ENGINE */
+.fomo-items{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.fomo-item{background:var(--dark3);border:1px solid var(--border);border-radius:12px;padding:18px;display:flex;gap:12px;align-items:flex-start}
+.fomo-icon{font-size:24px;flex-shrink:0;margin-top:2px}
+.fomo-title{font-size:13px;font-weight:700;margin-bottom:4px}
+.fomo-desc{font-size:12px;color:var(--muted);line-height:1.7}
+
+/* PAGE NAV */
+.page-nav{display:flex;justify-content:space-between;align-items:center;padding-top:48px;border-top:1px solid var(--border)}
+.pnav-btn{display:flex;align-items:center;gap:10px;text-decoration:none;padding:14px 24px;border-radius:12px;font-size:14px;font-weight:700;border:1px solid var(--border);color:var(--muted);background:var(--dark2);transition:all .3s}
+.pnav-btn:hover{color:var(--text);border-color:var(--gold);background:var(--dark3)}
+.pnav-btn.next{background:var(--gold);color:var(--dark);border-color:var(--gold)}
+.pnav-btn.next:hover{background:var(--gold-light)}
+.callout{padding:20px 24px;border-radius:14px;margin-bottom:20px;display:flex;gap:14px;align-items:flex-start}
+.callout.gold{background:rgba(200,150,42,0.07);border:1px solid var(--border)}
+.callout.red{background:rgba(220,38,38,0.06);border:1px solid rgba(220,38,38,0.2)}
+.callout-icon{font-size:20px;flex-shrink:0;margin-top:2px}
+.callout-body{font-size:13px;line-height:1.8;color:var(--muted)}
+.callout-body strong{color:var(--text)}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-home">← الرئيسية</a>
+  <div class="nav-links">
+    <a href="01-overview.html" class="nav-link">01 نظرة عامة</a>
+    <a href="02-marketing.html" class="nav-link active">02 التسويق</a>
+    <a href="03-timeline.html" class="nav-link">03 التايم لاين</a>
+    <a href="04-bizplan.html" class="nav-link">04 البيزنس بلان</a>
+    
+  </div>
+  <div style="font-size:13px;color:var(--muted)">HBS · 2026</div>
+</nav>
+
+<div class="page">
+
+  <div class="page-hero">
+    <div class="doc-num">الوثيقة الثانية</div>
+    <h1 class="page-title">الخطة<br><span>التسويقية الكاملة</span></h1>
+    <p class="page-intro">Chaos Engine مكتمل — أعمدة المحتوى، خطة الإعلانات، سكريبتات DM جاهزة، خريطة المحتوى الأسبوعية، نظام الـ Retargeting، وكل أداة تحتاجها لتحقيق أعلى عائد.</p>
+  </div>
+
+  <!-- SECTION 1: CONTENT PILLARS -->
+  <div class="section">
+    <div class="sec-label">القسم الأول</div>
+    <h2 class="sec-title">أعمدة المحتوى الأربعة</h2>
+    <p class="sec-desc">كل محتوى بتنشره لازم ينتمي لعمود واحد من الأربعة دول. التنوع بينهم هو اللي بيخلق الحلقة التسويقية الكاملة.</p>
+
+    <div class="pillars">
+      <div class="pillar p1">
+        <div class="pillar-icon">😤</div>
+        <div class="pillar-name">محتوى الألم</div>
+        <div class="pillar-why">الهدف: يعرّف صانع المحتوى بالمشكلة</div>
+        <ul class="pillar-examples">
+          <li>ليه معظم الكورسات بتجيب صفر مبيعات</li>
+          <li>الحقيقة اللي محدش بيقولهالك عن الكورسات</li>
+          <li>غلطات قتلت 9 من كل 10 كورسات</li>
+          <li>ليه الجمهور الكبير مش ضمان النجاح</li>
+          <li>المشكلة مش في المحتوى — المشكلة في المبيعات</li>
+        </ul>
+      </div>
+      <div class="pillar p2">
+        <div class="pillar-icon">💡</div>
+        <div class="pillar-name">محتوى السلطة</div>
+        <div class="pillar-why">الهدف: يثبت إن HBS عندها الحل</div>
+        <ul class="pillar-examples">
+          <li>الـ backend بتاع الكورس اللي بيجيب مليون</li>
+          <li>إزاي بنبني Sales Funnel يبيع وانت نايم</li>
+          <li>الفرق بين LMS بتاخد فلوس و LMS بتجيب فلوس</li>
+          <li>أرقام حقيقية من كورسات بنيناها</li>
+          <li>إزاي إعلان بـ $5 اليوم يجيب $500</li>
+        </ul>
+      </div>
+      <div class="pillar p3">
+        <div class="pillar-icon">📈</div>
+        <div class="pillar-name">محتوى الإثبات</div>
+        <div class="pillar-why">الهدف: يبني الثقة والمصداقية</div>
+        <ul class="pillar-examples">
+          <li>عدد الطلبات الواصلة كل ساعة (live)</li>
+          <li>كواليس اختيار الشريك الأول</li>
+          <li>قبل وبعد منصة صانع محتوى بنيناها</li>
+          <li>شهادة شريك عن تجربته مع HBS</li>
+          <li>أرقام مبيعات الأسبوع الأول لكورس جديد</li>
+        </ul>
+      </div>
+      <div class="pillar p4">
+        <div class="pillar-icon">🎭</div>
+        <div class="pillar-name">محتوى الدراما</div>
+        <div class="pillar-why">الهدف: يجذب الانتباه ويكسر الـ Feed</div>
+        <ul class="pillar-examples">
+          <li>"رفضنا 97% من المتقدمين — وده السبب"</li>
+          <li>"صانع محتوى اتقدم 3 مرات وفشل — ده اللي حصل"</li>
+          <li>"قلنا لا لـ 50K فولور — وهنقولك ليه"</li>
+          <li>"الاجتماع اللي قررنا فيه نرفض المتقدم"</li>
+          <li>"أسئلة صعبة سألناها في المقابلة"</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout gold">
+      <div class="callout-icon">⚖️</div>
+      <div class="callout-body"><strong>التوزيع المثالي للمحتوى:</strong> 30% ألم + 25% سلطة + 25% إثبات + 20% دراما. الدراما أهم ما يكون في أسبوع الإطلاق ووقت الاختيار العلني.</div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- SECTION 2: HOOKS -->
+  <div class="section">
+    <div class="sec-label">القسم الثاني</div>
+    <h2 class="sec-title">الـ Hooks الرئيسية</h2>
+    <p class="sec-desc">الـ Hook هو أول 3 ثواني في الريلز أو أول سطر في البوست. بيقرر 80% من نجاح المحتوى.</p>
+
+    <div class="hooks-grid">
+      <div class="hook-card">
+        <div class="hook-type">🔥 Hook الإطلاق</div>
+        <div class="hook-text">"هنموّل كورسك بالكامل... بس مش لكل الناس"</div>
+        <div class="hook-why">بيخلق فضول + حجب المعلومة + إيحاء بالتميّز. الثلاثة ملاحظ بشكل فوري.</div>
+      </div>
+      <div class="hook-card">
+        <div class="hook-type">💀 Hook الرفض</div>
+        <div class="hook-text">"ليه رفضنا 97% من المتقدمين؟"</div>
+        <div class="hook-why">الرقم الصادم + السؤال المفتوح. كل الناس عايزة تعرف السبب.</div>
+      </div>
+      <div class="hook-card">
+        <div class="hook-type">💰 Hook الألم المالي</div>
+        <div class="hook-text">"الكورس بتاعك ماشي يجيب 100 ألف أو صفر — ده اللي بيفرق"</div>
+        <div class="hook-why">يمسّ الحلم والخوف في نفس الوقت. صانع المحتوى مش قادر يعدي عليه.</div>
+      </div>
+      <div class="hook-card">
+        <div class="hook-type">⏰ Hook الـ FOMO</div>
+        <div class="hook-text">"باب التقديم بيقفل بعد 6 ساعات — 400+ تقدموا"</div>
+        <div class="hook-why">إلحاح حقيقي + دليل اجتماعي. الاثنين مع بعض = محرك قوي للتصرف.</div>
+      </div>
+      <div class="hook-card">
+        <div class="hook-type">🎯 Hook الاستبعاد</div>
+        <div class="hook-text">"ده مش للجميع — لو عندك أقل من 5K متابع اوقف هنا"</div>
+        <div class="hook-why">الاستبعاد بيجذب الناس أكتر من الترحيب. كلنا عايزين نثبت إننا مش الاستثناء.</div>
+      </div>
+      <div class="hook-card">
+        <div class="hook-type">📊 Hook الرقم</div>
+        <div class="hook-text">"صانع محتوى عنده 12K متابع جاب 180,000 جنيه من كورسه الأول"</div>
+        <div class="hook-why">الرقم المحدد أصدق من الكلام العام. "آلاف" مش زي "180,000".</div>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- SECTION 3: AD CAMPAIGNS -->
+  <div class="section">
+    <div class="sec-label">القسم الثالث</div>
+    <h2 class="sec-title">خطة الإعلانات المدفوعة</h2>
+    <p class="sec-desc">3 حملات متتالية بتشتغل معاً كـ Funnel كامل من Awareness للـ Conversion.</p>
+
+    <div class="campaign">
+      <div class="camp-header">
+        <div class="camp-num">1</div>
+        <div>
+          <div class="camp-title">حملة الوعي — Awareness</div>
+        </div>
+        <div class="camp-period">الأسبوع 1–2</div>
+      </div>
+      <div class="camp-grid">
+        <div class="camp-field">
+          <div class="cf-label">الرسالة الرئيسية</div>
+          <div class="cf-val">"ابني كورسك من غير ما تدفع قرش واحد"</div>
+        </div>
+        <div class="camp-field">
+          <div class="cf-label">الهدف</div>
+          <div class="cf-val">Video Views + Reach</div>
+        </div>
+        <div class="camp-field">
+          <div class="cf-label">المنصات</div>
+          <div class="cf-val">Meta (Reels + Feed) + TikTok</div>
+        </div>
+        <div class="camp-field">
+          <div class="cf-label">الجمهور</div>
+          <div class="cf-val">صناع محتوى، كوتشز، معلمون | مصر + الخليج</div>
+        </div>
+        <div class="camp-field">
+          <div class="cf-label">صيغ الإعلان</div>
+          <div class="cf-val">ريلز 30 ثانية + ستوريز + كاروسيل</div>
+        </div>
+        <div class="camp-field">
+          <div class="cf-label">KPI</div>
+          <div class="cf-val">CPV أقل من $0.02 | Reach 100K+</div>
+        </div>
+      </div>
+      <div class="camp-budget">
+        <span class="budget-label">الميزانية اليومية المقترحة</span>
+        <span class="budget-val">$30–50 / اليوم</span>
+      </div>
+    </div>
+
+    <div class="campaign">
+      <div class="camp-header">
+        <div class="camp-num">2</div>
+        <div>
+          <div class="camp-title">حملة الاهتمام — Consideration</div>
+        </div>
+        <div class="camp-period">الأسبوع 2–3</div>
+      </div>
+      <div class="camp-grid">
+        <div class="camp-field">
+          <div class="cf-label">الرسالة الرئيسية</div>
+          <div class="cf-val">"ليه 90% من الكورسات بتفشل قبل ما تبدأ"</div>
+        </div>
+        <div class="camp-field">
+          <div class="cf-label">الهدف</div>
+          <div class="cf-val">Traffic + Engagement + Page Visits</div>
+        </div>
+        <div class="camp-field">
+          <div class="cf-label">المنصات</div>
+          <div class="cf-val">Meta Retarget + LinkedIn + YouTube Pre-roll</div>
+        </div>
+        <div class="camp-field">
+          <div class="cf-label">الجمهور</div>
+          <div class="cf-val">من تفاعل مع الحملة 1 + Lookalike</div>
+        </div>
+        <div class="camp-field">
+          <div class="cf-label">صيغ الإعلان</div>
+          <div class="cf-val">فيديو تعليمي 60-90 ث + مقال + بوست طويل</div>
+        </div>
+        <div class="camp-field">
+          <div class="cf-label">KPI</div>
+          <div class="cf-val">CPC أقل من $0.5 | Page Visits 5K+</div>
+        </div>
+      </div>
+      <div class="camp-budget">
+        <span class="budget-label">الميزانية اليومية المقترحة</span>
+        <span class="budget-val">$20–35 / اليوم</span>
+      </div>
+    </div>
+
+    <div class="campaign">
+      <div class="camp-header">
+        <div class="camp-num">3</div>
+        <div>
+          <div class="camp-title">حملة التحويل — Conversion</div>
+        </div>
+        <div class="camp-period">الأسبوع 3–4</div>
+      </div>
+      <div class="camp-grid">
+        <div class="camp-field">
+          <div class="cf-label">الرسالة الرئيسية</div>
+          <div class="cf-val">"قدّم دلوقتي — 3 أماكن بس | باب بيقفل خلال ساعات"</div>
+        </div>
+        <div class="camp-field">
+          <div class="cf-label">الهدف</div>
+          <div class="cf-val">Lead Generation + Form Submissions</div>
+        </div>
+        <div class="camp-field">
+          <div class="cf-label">المنصات</div>
+          <div class="cf-val">Meta + Retarget كل المتفاعلين</div>
+        </div>
+        <div class="camp-field">
+          <div class="cf-label">الجمهور</div>
+          <div class="cf-val">زوار اللاندينج بيج + المتفاعلين + الـ Warm Audience</div>
+        </div>
+        <div class="camp-field">
+          <div class="cf-label">صيغ الإعلان</div>
+          <div class="cf-val">ريلز إلحاح + Lead Form + DPA</div>
+        </div>
+        <div class="camp-field">
+          <div class="cf-label">KPI</div>
+          <div class="cf-val">CPL أقل من $5 | Conversion Rate 15%+</div>
+        </div>
+      </div>
+      <div class="camp-budget">
+        <span class="budget-label">الميزانية اليومية المقترحة</span>
+        <span class="budget-val">$40–60 / اليوم</span>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- SECTION 4: RETARGETING -->
+  <div class="section">
+    <div class="sec-label">القسم الرابع</div>
+    <h2 class="sec-title">نظام الـ Retargeting</h2>
+    <p class="sec-desc">مش كل حد شاف الإعلان هيتقدم من أول مرة. الـ Retargeting بيمسك اللي فضل.</p>
+
+    <div class="retarget-flow">
+      <div class="rt-step">
+        <div class="rt-icon">👁️</div>
+        <div class="rt-label">شاف الإعلان</div>
+        <div class="rt-desc">Video View 25%+</div>
+      </div>
+      <div class="rt-step">
+        <div class="rt-icon">🖱️</div>
+        <div class="rt-label">زار اللاندينج</div>
+        <div class="rt-desc">Page Visit بدون تقديم</div>
+      </div>
+      <div class="rt-step">
+        <div class="rt-icon">📝</div>
+        <div class="rt-label">بدأ الاستمارة</div>
+        <div class="rt-desc">Form Abandonment</div>
+      </div>
+      <div class="rt-step">
+        <div class="rt-icon">✅</div>
+        <div class="rt-label">قدّم الطلب</div>
+        <div class="rt-desc">Nurture Sequence</div>
+      </div>
+    </div>
+
+    <table class="outreach-table">
+      <thead>
+        <tr>
+          <th>الشريحة</th>
+          <th>الرسالة</th>
+          <th>الإعلان</th>
+          <th>التوقيت</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge badge-gold">شاف 25% من الفيديو</span></td>
+          <td>محتوى authority + تعليمي</td>
+          <td>فيديو 60 ث عن الـ backend</td>
+          <td>يوم 2–5</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-blue">زار اللاندينج بيج</span></td>
+          <td>الفرصة مش هتتكرر</td>
+          <td>ريلز إلحاح + عداد تنازلي</td>
+          <td>يوم 1–3</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-red">بدأ الاستمارة وما كمّلش</span></td>
+          <td>"كملت طلبك؟"</td>
+          <td>ستوريز مباشر + DM</td>
+          <td>بعد 2 ساعة</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-green">قدّم الطلب</span></td>
+          <td>تأكيد + بناء توقع</td>
+          <td>إيميل سيكوينس + WhatsApp</td>
+          <td>فوري → 48 ساعة</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr>
+
+  <!-- SECTION 5: ORGANIC CHANNELS -->
+  <div class="section">
+    <div class="sec-label">القسم الخامس</div>
+    <h2 class="sec-title">خطة القنوات العضوية</h2>
+    <p class="sec-desc">الـ Organic بيبني الثقة على المدى البعيد. الـ Paid بيجيب النتائج السريعة. لازم الاثنين مع بعض.</p>
+
+    <div class="channels-grid">
+      <div class="channel-block">
+        <div class="ch-header">
+          <div class="ch-icon" style="background:rgba(228,64,95,0.12)">📸</div>
+          <div class="ch-name">Instagram</div>
+        </div>
+        <div class="ch-items">
+          <div class="ch-item">ريلز يومي في أسبوع الإطلاق (Hook قوي — 3 ثواني أولى حاسمة)</div>
+          <div class="ch-item">ستوريز كل ساعتين بأرقام الطلبات الحية</div>
+          <div class="ch-item">بوست carousel عن رحلة الاختيار</div>
+          <div class="ch-item">Q&A في الستوريز لحل الاعتراضات</div>
+          <div class="ch-item">Countdown sticker في كل ستوريز</div>
+          <div class="ch-item">DM Reply كل من يتفاعل مع البوست</div>
+        </div>
+      </div>
+      <div class="channel-block">
+        <div class="ch-header">
+          <div class="ch-icon" style="background:rgba(10,102,194,0.12)">💼</div>
+          <div class="ch-name">LinkedIn</div>
+        </div>
+        <div class="ch-items">
+          <div class="ch-item">بوست طويل (1000+ كلمة) عن الرؤية والفلسفة</div>
+          <div class="ch-item">حالات دراسية بأرقام حقيقية</div>
+          <div class="ch-item">محتوى B2B عن نموذج الشراكة وليه بيشتغل</div>
+          <div class="ch-item">تعليقات قيّمة على بوستات صناع المحتوى</div>
+          <div class="ch-item">Connection Request + DM لكل صانع محتوى في المجال</div>
+        </div>
+      </div>
+      <div class="channel-block">
+        <div class="ch-header">
+          <div class="ch-icon" style="background:rgba(255,255,255,0.06)">🎵</div>
+          <div class="ch-name">TikTok</div>
+        </div>
+        <div class="ch-items">
+          <div class="ch-item">فيديوهات قصيرة 15-30 ث بـ Hooks صادمة</div>
+          <div class="ch-item">Duet مع صناع محتوى في نفس المجال</div>
+          <div class="ch-item">محتوى "بهاند الكواليس" خلال الاختيار</div>
+          <div class="ch-item">Reply للكومنتات بفيديو = محتوى مجاني</div>
+        </div>
+      </div>
+      <div class="channel-block">
+        <div class="ch-header">
+          <div class="ch-icon" style="background:rgba(22,163,74,0.12)">💬</div>
+          <div class="ch-name">WhatsApp / Telegram</div>
+        </div>
+        <div class="ch-items">
+          <div class="ch-item">Broadcast List لكل من عبّر عن اهتمام سابق</div>
+          <div class="ch-item">تحديثات حصرية للمتقدمين</div>
+          <div class="ch-item">إشعار لحظة إعلان الفائزين</div>
+          <div class="ch-item">جروب VIP للشركاء المحتملين</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- SECTION 6: DM SCRIPTS -->
+  <div class="section">
+    <div class="sec-label">القسم السادس</div>
+    <h2 class="sec-title">سكريبتات الـ DM الكاملة</h2>
+    <p class="sec-desc">50–100 DM يومياً في أسبوع الإطلاق. كل رسالة متعمّدة — مش copy/paste عشوائي.</p>
+
+    <div class="dm-block">
+      <div class="dm-header">
+        <span class="dm-platform ig">Instagram</span>
+        <div class="dm-title">الرسالة الأولى — الرسالة الدافئة</div>
+      </div>
+      <div class="dm-notes">⚙️ استخدمها مع: أي صانع محتوى في التعليم أو الكوتشينج — بتكون personalized بالاسم والمجال. الهدف هو فتح محادثة، مش البيع من أول رسالة.</div>
+      <div class="dm-message">
+        السلام عليكم <span class="highlight">[الاسم]</span>،<br><br>
+        شفت محتواك في <span class="highlight">[المجال]</span> وعجبني جداً — خصوصاً اللي عملته في <span class="highlight">[محتوى محدد]</span>. حسيت إن عندك علم حقيقي وجمهور بيثق فيك بشكل واضح.<br><br>
+        بشتغل مع HBS Group وإحنا دلوقتي بنبني شراكة مع <span class="highlight">3 صناع محتوى فقط</span> — بنبني معاهم منصة كورسات كاملة: المنصة، الإعلانات، وفريق المبيعات — كل ده على حسابنا.<br><br>
+        مش خدمة — شراكة حقيقية بنشارك فيها الأرباح.<br><br>
+        لو الموضوع ده يثير اهتمامك، بعتلي رد وأكون سعيد أوضّح أكتر. 🙂
+      </div>
+      <div class="dm-meta">
+        <span class="dm-meta-item">⏱️ أرسل في: الصبح 9-11 أو المساء 8-10</span>
+        <span class="dm-meta-item">📊 متوقع: 15-20% رد rate</span>
+        <span class="dm-meta-item">🎯 الحجم: 30-50 رسالة / يوم</span>
+      </div>
+    </div>
+
+    <div class="dm-block">
+      <div class="dm-header">
+        <span class="dm-platform ig">Instagram</span>
+        <div class="dm-title">الرسالة الثانية — Follow Up بعد 48 ساعة</div>
+      </div>
+      <div class="dm-notes">⚙️ لو ما ردّش — رسالة واحدة follow up بس. أكتر من كده بيبقى spam.</div>
+      <div class="dm-message">
+        <span class="highlight">[الاسم]</span>، بعتلك رسالة عن برنامج الشراكة قبل كده.<br><br>
+        عارف إن إنت مشغول، بس كنت حاسس إن الموضوع ممكن يكون مناسبك قوي. لو اتاحت لك لحظة، يسعدني أشرح الفكرة في 5 دقايق — سواء بنص أو صوت.<br><br>
+        لو مش مناسب الوقت ده، ماعليش. 🙏
+      </div>
+      <div class="dm-followup">
+        <strong>إذا ردّ بـ "مش مهتم":</strong> "تمام جداً، أقدر أبعتلك تفاصيل البرنامج لو حد تاني في بالك ممكن يستفيد منه؟"<br>
+        <strong>إذا ردّ بـ "أخبرني أكتر":</strong> ابعتله الـ landing page + اطلب مكالمة 15 دقيقة
+      </div>
+      <div class="dm-meta">
+        <span class="dm-meta-item">⏰ بعد: 48 ساعة من الرسالة الأولى</span>
+        <span class="dm-meta-item">📊 متوقع: 8-12% رد rate إضافي</span>
+      </div>
+    </div>
+
+    <div class="dm-block">
+      <div class="dm-header">
+        <span class="dm-platform li">LinkedIn</span>
+        <div class="dm-title">رسالة LinkedIn — للجمهور الاحترافي</div>
+      </div>
+      <div class="dm-notes">⚙️ LinkedIn جمهوره B2B وبيتوقع أسلوب أكتر احترافية. الرسالة أطول وأكثر تفصيلاً.</div>
+      <div class="dm-message">
+        مرحباً <span class="highlight">[الاسم]</span>،<br><br>
+        اطلعت على محتواك في مجال <span class="highlight">[المجال]</span> ووجدت أن لديك خبرة حقيقية وجمهوراً يثق في آرائك.<br><br>
+        نعمل في HBS Group على برنامج شراكة حصري مع عدد محدود جداً من خبراء المحتوى — حيث نتحمل نحن التكاليف الكاملة: بناء منصة التعليم، إدارة الإعلانات، وفريق المبيعات، مقابل حصة مشتركة من الأرباح فقط.<br><br>
+        النموذج مبني على أساس بسيط: نحن نكسب فقط حين تكسب أنت — مما يعني أننا ملتزمون بنجاحك الفعلي.<br><br>
+        هل هذا يثير اهتمامك للتعرف على التفاصيل؟
+      </div>
+      <div class="dm-meta">
+        <span class="dm-meta-item">🎯 20-30 رسالة / يوم</span>
+        <span class="dm-meta-item">📊 متوقع: 20-25% رد rate</span>
+        <span class="dm-meta-item">💼 ركّز على: أصحاب البيزنس + الكوتشز</span>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- SECTION 7: FOMO ENGINE -->
+  <div class="section">
+    <div class="sec-label">القسم السابع</div>
+    <h2 class="sec-title">محركات الـ FOMO</h2>
+    <p class="sec-desc">FOMO الحقيقي بيجي من ندرة حقيقية + دليل اجتماعي حقيقي. مش ادعاءات فارغة.</p>
+
+    <div class="fomo-items">
+      <div class="fomo-item">
+        <div class="fomo-icon">🔢</div>
+        <div>
+          <div class="fomo-title">الأرقام الحية كل 6 ساعات</div>
+          <div class="fomo-desc">"وصلنا 150 طلب — باب بيقفل بعد 18 ساعة". الرقم المتزايد خلق سباق غير رسمي.</div>
+        </div>
+      </div>
+      <div class="fomo-item">
+        <div class="fomo-icon">🚫</div>
+        <div>
+          <div class="fomo-title">الرفض المعلن</div>
+          <div class="fomo-desc">"رفضنا [العدد] طلب النهارده". الرفض بيخلي القبول يبدو أثمن.</div>
+        </div>
+      </div>
+      <div class="fomo-item">
+        <div class="fomo-icon">⏰</div>
+        <div>
+          <div class="fomo-title">الندرة الزمنية الحقيقية</div>
+          <div class="fomo-desc">48 ساعة مش وهمية — الباب بيقفل فعلاً. والاعلان بإقفال الباب بيجيب موجة أخيرة.</div>
+        </div>
+      </div>
+      <div class="fomo-item">
+        <div class="fomo-icon">👥</div>
+        <div>
+          <div class="fomo-title">أمثلة الطلبات الواردة</div>
+          <div class="fomo-desc">نشر أفكار كورسات المتقدمين (بدون أسماء) — يخلي الناس تحس بجودة المنافسين.</div>
+        </div>
+      </div>
+      <div class="fomo-item">
+        <div class="fomo-icon">🏅</div>
+        <div>
+          <div class="fomo-title">الاختيار المسلسلي</div>
+          <div class="fomo-desc">Top 20 → Top 10 → Final 3. كل إعلان بيجيب موجة جديدة من المتابعين والمتقدمين.</div>
+        </div>
+      </div>
+      <div class="fomo-item">
+        <div class="fomo-icon">📣</div>
+        <div>
+          <div class="fomo-title">استباق الدورة القادمة</div>
+          <div class="fomo-desc">"الدورة الجاية هتفتح في [التاريخ] — خليك جاهز". بيبني جمهور منتظر للـ Drop الجاي.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-nav">
+    <a href="01-overview.html" class="pnav-btn">← النظرة العامة</a>
+    <a href="03-timeline.html" class="pnav-btn next">التايم لاين ←</a>
+  </div>
+
+</div>
+</body>
+</html>

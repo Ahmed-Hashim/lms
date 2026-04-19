@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HBS Creator Partnership — المستند الاستراتيجي الكامل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#C8962A;--gold-light:#F0C060;--gold-dim:#8B6516;
+  --dark:#0F0F0F;--dark2:#161616;--dark3:#1E1E1E;
+  --surface:#242424;--surface2:#2E2E2E;
+  --text:#F0EDE6;--muted:#9A9589;--border:rgba(200,150,42,0.15);
+}
+body{font-family:'Cairo',sans-serif;background:var(--dark);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* GRAIN OVERLAY */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.4}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 40px;text-align:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 30%, rgba(200,150,42,0.08) 0%, transparent 70%);z-index:1}
+.hero-line{position:absolute;top:0;left:50%;transform:translateX(-50%);width:1px;height:100%;background:linear-gradient(to bottom,transparent,rgba(200,150,42,0.3),transparent);z-index:1}
+.hero-content{position:relative;z-index:2}
+.hero-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);border:1px solid var(--border);padding:6px 20px;border-radius:30px;margin-bottom:32px;animation:fadeUp .8s ease both}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(48px,8vw,96px);font-weight:900;line-height:1.05;margin-bottom:20px;animation:fadeUp .8s .1s ease both}
+.hero-title span{color:var(--gold)}
+.hero-sub{font-size:18px;color:var(--muted);max-width:600px;margin:0 auto 48px;line-height:1.8;animation:fadeUp .8s .2s ease both}
+.hero-links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;animation:fadeUp .8s .3s ease both}
+.hero-link{display:flex;align-items:center;gap:10px;padding:16px 28px;border-radius:12px;text-decoration:none;font-size:14px;font-weight:700;transition:all .3s;border:1px solid var(--border)}
+.hero-link.primary{background:var(--gold);color:var(--dark);border-color:var(--gold)}
+.hero-link.primary:hover{background:var(--gold-light);transform:translateY(-2px)}
+.hero-link.secondary{background:var(--surface);color:var(--text)}
+.hero-link.secondary:hover{background:var(--surface2);border-color:var(--gold);transform:translateY(-2px)}
+.hero-link-icon{font-size:18px}
+
+/* CARDS GRID */
+.cards-section{padding:80px 40px;max-width:1200px;margin:0 auto;position:relative;z-index:2}
+.section-head{text-align:center;margin-bottom:48px}
+.section-label{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,44px);font-weight:700}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.doc-card{background:var(--dark2);border:1px solid var(--border);border-radius:16px;padding:28px;text-decoration:none;color:var(--text);transition:all .3s;position:relative;overflow:hidden;display:block}
+.doc-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at top right, rgba(200,150,42,0.06) 0%, transparent 60%);opacity:0;transition:opacity .3s}
+.doc-card:hover{border-color:rgba(200,150,42,0.4);transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,0.4)}
+.doc-card:hover::before{opacity:1}
+.card-num{font-family:'Playfair Display',serif;font-size:64px;font-weight:900;color:rgba(200,150,42,0.1);line-height:1;margin-bottom:8px;transition:color .3s}
+.doc-card:hover .card-num{color:rgba(200,150,42,0.2)}
+.card-emoji{font-size:28px;margin-bottom:12px}
+.card-title{font-size:18px;font-weight:700;margin-bottom:8px}
+.card-desc{font-size:13px;color:var(--muted);line-height:1.8}
+.card-arrow{position:absolute;bottom:24px;left:24px;font-size:20px;color:var(--gold);opacity:0;transition:all .3s;transform:translateX(-8px)}
+.doc-card:hover .card-arrow{opacity:1;transform:translateX(0)}
+
+/* FOOTER */
+footer{text-align:center;padding:40px;color:var(--muted);font-size:12px;position:relative;z-index:2;border-top:1px solid var(--border)}
+footer a{color:var(--gold);text-decoration:none}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-line"></div>
+  <div class="hero-content">
+    <div class="hero-tag">HBS Group · 2026</div>
+    <h1 class="hero-title">Creator Partnership<br><span>المستند الاستراتيجي</span></h1>
+    <p class="hero-sub">الخطة الكاملة لتحويل صناع المحتوى إلى أكاديميات رقمية مربحة — من الفكرة للتنفيذ للأرباح</p>
+    <div class="hero-links">
+      <a href="01-overview.html" class="hero-link primary"><span class="hero-link-icon">📋</span> ابدأ من هنا</a>
+      <a href="https://hbs-group.xyz" class="hero-link secondary"><span class="hero-link-icon">🌐</span> الموقع الرسمي</a>
+    </div>
+  </div>
+</div>
+
+<div class="cards-section">
+  <div class="section-head">
+    <div class="section-label">5 وثائق تنفيذية</div>
+    <h2 class="section-title">كل شيء في مكان واحد</h2>
+  </div>
+  <div class="cards-grid">
+    <a href="01-overview.html" class="doc-card">
+      <div class="card-num">01</div>
+      <div class="card-emoji">🎯</div>
+      <div class="card-title">نظرة عامة والبريف</div>
+      <div class="card-desc">الفكرة الجوهرية، المزية التنافسية، تحليل السوق، هيكل المبادرة، والأرقام المستهدفة للسنة الأولى</div>
+      <div class="card-arrow">←</div>
+    </a>
+    <a href="02-marketing.html" class="doc-card">
+      <div class="card-num">02</div>
+      <div class="card-emoji">🔥</div>
+      <div class="card-title">الخطة التسويقية</div>
+      <div class="card-desc">Chaos Engine، أعمدة المحتوى، خطة الإعلانات المدفوعة، سكريبتات DM، الـ Hooks، وخطة السوشيال ميديا</div>
+      <div class="card-arrow">←</div>
+    </a>
+    <a href="03-timeline.html" class="doc-card">
+      <div class="card-num">03</div>
+      <div class="card-emoji">📅</div>
+      <div class="card-title">الخطة التنفيذية والتايم لاين</div>
+      <div class="card-desc">12 أسبوع مفصّل يوم بيوم، المسؤوليات، الأدوات المطلوبة، والمقاييس الأسبوعية</div>
+      <div class="card-arrow">←</div>
+    </a>
+    <a href="04-bizplan.html" class="doc-card">
+      <div class="card-num">04</div>
+      <div class="card-emoji">💰</div>
+      <div class="card-title">Business Plan كامل</div>
+      <div class="card-desc">نموذج الإيرادات، التكاليف، التوقعات المالية، معايير قبول الشركاء، وهيكل العقود</div>
+      <div class="card-arrow">←</div>
+    </a>
+    <a href="05-missing.html" class="doc-card">
+      <div class="card-num">05</div>
+      <div class="card-emoji">🔍</div>
+      <div class="card-title">تحليل الثغرات والتوصيات</div>
+      <div class="card-desc">حاجات ناقصة من الخطة، تحسينات اللاندينج بيج، Nurture Sequence، وScorecard الشركاء</div>
+      <div class="card-arrow">←</div>
+    </a>
+  </div>
+</div>
+
+<footer>
+  <p>HBS Group · Hyper Business Solution · <a href="https://hbs-group.xyz">hbs-group.xyz</a></p>
+  <p style="margin-top:8px">30 A, Asmaa Fahmy, Nasr City, Cairo, Egypt · <a href="mailto:info@hbs-group.xyz">info@hbs-group.xyz</a></p>
+</footer>
+
+</body>
+</html>
