@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prompt Engineering للديزاينر — HBS Creator Partnership</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Cinzel:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #06060f;
+    --bg2: #0c0c1e;
+    --bg3: #111128;
+    --gold: #C9A84C;
+    --gold2: #E8C96A;
+    --gold3: rgba(201,168,76,0.1);
+    --text: #f0f0f8;
+    --muted: #7878a0;
+    --border: rgba(201,168,76,0.18);
+    --green: #55c489;
+    --blue: #5599ee;
+    --purple: #a078e0;
+    --code-bg: #090914;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Tajawal', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 90% 10%, rgba(201,168,76,0.05) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 10% 90%, rgba(80,80,200,0.04) 0%, transparent 60%);
+    pointer-events: none; z-index: 0;
+  }
+
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    padding: 16px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(6,6,15,0.9);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-back { color: var(--gold); text-decoration: none; font-size: 14px; font-weight: 700; }
+  .nav-badge { background: var(--gold3); border: 1px solid var(--border); color: var(--gold); padding: 5px 14px; border-radius: 100px; font-size: 11px; font-weight: 700; }
+
+  .page-header {
+    position: relative; z-index: 1;
+    text-align: center; padding: 80px 24px 60px;
+    border-bottom: 1px solid var(--border);
+  }
+  .page-eyebrow { display: inline-block; font-size: 11px; color: var(--gold); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 20px; font-weight: 700; }
+  .page-title { font-family: 'Cinzel', serif; font-size: clamp(28px, 4.5vw, 58px); font-weight: 700; line-height: 1.15; margin-bottom: 16px; }
+  .page-title span { color: var(--gold); }
+  .page-sub { font-size: 15px; color: var(--muted); max-width: 600px; margin: 0 auto; }
+
+  /* VISUAL IDENTITY SECTION */
+  .content { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; padding: 60px 24px 100px; }
+  .section { margin-bottom: 80px; }
+  .section-header {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 36px; padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    width: 48px; height: 48px; background: var(--gold); border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cinzel', serif; font-size: 18px; font-weight: 700; color: #000;
+    flex-shrink: 0;
+  }
+  .section-title { font-size: 26px; font-weight: 900; }
+  .section-sub { font-size: 14px; color: var(--muted); margin-top: 4px; }
+
+  /* COLOR PALETTE */
+  .palette { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+  .swatch {
+    width: 80px; text-align: center;
+  }
+  .swatch-color {
+    width: 80px; height: 80px; border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 8px;
+  }
+  .swatch-name { font-size: 11px; font-weight: 700; color: var(--text); }
+  .swatch-hex { font-size: 10px; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+
+  /* BRAND ELEMENTS */
+  .brand-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .brand-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+  .brand-card h4 { font-size: 14px; color: var(--gold); font-weight: 700; letter-spacing: 1px; margin-bottom: 12px; }
+  .brand-card ul { list-style: none; }
+  .brand-card li { font-size: 13px; color: var(--text); padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .brand-card li::before { content: '◆ '; color: var(--gold); font-size: 8px; }
+
+  /* PROMPT CARDS */
+  .prompt-card {
+    background: var(--bg2); border: 1px solid var(--border); border-radius: 18px;
+    margin-bottom: 28px; overflow: hidden;
+  }
+  .prompt-header {
+    background: var(--bg3); padding: 20px 28px;
+    display: flex; align-items: center; gap: 16px; justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap; gap: 12px;
+  }
+  .prompt-info { display: flex; align-items: center; gap: 16px; }
+  .prompt-num {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cinzel', serif; font-size: 14px; font-weight: 700; color: #000;
+    flex-shrink: 0;
+  }
+  .prompt-title { font-size: 17px; font-weight: 900; }
+  .prompt-use { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .prompt-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .prompt-tag { background: var(--gold3); border: 1px solid var(--border); color: var(--gold); padding: 4px 10px; border-radius: 6px; font-size: 10px; font-weight: 700; }
+  .prompt-body { padding: 28px; }
+  .prompt-label {
+    font-size: 11px; color: var(--muted); letter-spacing: 2px; font-weight: 700;
+    text-transform: uppercase; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+  }
+  .prompt-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  .prompt-text {
+    background: var(--code-bg);
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 12px;
+    padding: 20px 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    line-height: 1.8;
+    color: #d4d4f0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin-bottom: 20px;
+    direction: ltr;
+    text-align: left;
+    position: relative;
+  }
+  .prompt-text .highlight { color: var(--gold); font-weight: 700; }
+  .prompt-text .accent { color: #88ccff; }
+  .prompt-text .style { color: #c488ff; }
+
+  .copy-btn {
+    background: var(--gold3); border: 1px solid var(--border); color: var(--gold);
+    padding: 8px 20px; border-radius: 8px; font-size: 12px; font-weight: 700;
+    cursor: pointer; font-family: 'Tajawal', sans-serif;
+    transition: all 0.2s; display: inline-flex; align-items: center; gap: 6px;
+    margin-bottom: 20px;
+  }
+  .copy-btn:hover { background: var(--gold); color: #000; }
+
+  .prompt-notes { background: rgba(85,196,137,0.08); border: 1px solid rgba(85,196,137,0.2); border-radius: 10px; padding: 16px 20px; }
+  .prompt-notes h5 { font-size: 12px; color: var(--green); font-weight: 700; margin-bottom: 8px; letter-spacing: 1px; }
+  .prompt-notes ul { list-style: none; }
+  .prompt-notes li { font-size: 12px; color: var(--muted); padding: 3px 0; }
+  .prompt-notes li::before { content: '→ '; color: var(--green); }
+
+  /* MOODBOARD */
+  .moodboard { background: var(--bg2); border: 1px solid var(--border); border-radius: 18px; padding: 32px; margin-bottom: 32px; }
+  .mood-title { font-size: 16px; font-weight: 900; color: var(--gold); margin-bottom: 20px; }
+  .mood-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .mood-item {
+    aspect-ratio: 1;
+    border-radius: 10px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    font-size: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .mood-item span { font-size: 11px; color: rgba(255,255,255,0.6); margin-top: 8px; font-weight: 700; }
+
+  /* TOOL GUIDE */
+  .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .tool-card {
+    background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 24px;
+  }
+  .tool-icon { font-size: 32px; margin-bottom: 12px; display: block; }
+  .tool-name { font-size: 16px; font-weight: 900; margin-bottom: 8px; }
+  .tool-best { font-size: 11px; color: var(--gold); font-weight: 700; margin-bottom: 8px; }
+  .tool-tips { list-style: none; }
+  .tool-tips li { font-size: 12px; color: var(--muted); padding: 4px 0; }
+  .tool-tips li::before { content: '✓ '; color: var(--green); }
+
+  @media(max-width:768px) {
+    nav { padding: 14px 20px; }
+    .mood-grid { grid-template-columns: repeat(2,1fr); }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-back">← الرئيسية</a>
+  <span class="nav-badge">02 — Prompt Engineering</span>
+</nav>
+
+<header class="page-header">
+  <p class="page-eyebrow">02 — PROMPT ENGINEERING FOR CREATIVES</p>
+  <h1 class="page-title">Prompts <span>الديزاينر</span></h1>
+  <p class="page-sub">12 بروبت احترافي جاهز للـ AI Image Generators — بهوية HBS البصرية الكاملة: الألوان، اللوجو، التون، والـ Aesthetic.</p>
+</header>
+
+<div class="content">
+
+  <!-- VISUAL IDENTITY SYSTEM -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-num">🎨</div>
+      <div>
+        <h2 class="section-title">هوية HBS البصرية — المرجع الكامل</h2>
+        <p class="section-sub">كل بروبت لازم يراعي الـ Elements دي</p>
+      </div>
+    </div>
+
+    <!-- COLOR PALETTE -->
+    <p style="font-size:13px;color:var(--muted);margin-bottom:16px;font-weight:700;letter-spacing:1px">🎨 لوحة الألوان الرسمية</p>
+    <div class="palette">
+      <div class="swatch">
+        <div class="swatch-color" style="background:#06060F;"></div>
+        <div class="swatch-name">Deep Black</div>
+        <div class="swatch-hex">#06060F</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#0C0C1E;"></div>
+        <div class="swatch-name">Dark Navy</div>
+        <div class="swatch-hex">#0C0C1E</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#C9A84C;"></div>
+        <div class="swatch-name">HBS Gold</div>
+        <div class="swatch-hex">#C9A84C</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#E8C96A;"></div>
+        <div class="swatch-name">Light Gold</div>
+        <div class="swatch-hex">#E8C96A</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#F0F0F8;"></div>
+        <div class="swatch-name">Pure White</div>
+        <div class="swatch-hex">#F0F0F8</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#7878A0;"></div>
+        <div class="swatch-name">Muted Gray</div>
+        <div class="swatch-hex">#7878A0</div>
+      </div>
+    </div>
+
+    <div class="brand-grid">
+      <div class="brand-card">
+        <h4>🏛️ الـ Aesthetic العام</h4>
+        <ul>
+          <li>Dark luxury enterprise feel</li>
+          <li>Premium & sophisticated</li>
+          <li>Geometric precision</li>
+          <li>Minimal — لا زحمة</li>
+          <li>Professional Arabic/English mix</li>
+        </ul>
+      </div>
+      <div class="brand-card">
+        <h4>✍️ التايبوجرافي</h4>
+        <ul>
+          <li>Arabic: Tajawal Bold</li>
+          <li>Display Latin: Cinzel Serif</li>
+          <li>Clean, large type</li>
+          <li>Gold على الخلفيات الداكنة</li>
+          <li>Hierarchy واضحة</li>
+        </ul>
+      </div>
+      <div class="brand-card">
+        <h4>🎭 الـ Visual Mood</h4>
+        <ul>
+          <li>Dark background دايماً</li>
+          <li>Gold accents للتفاصيل</li>
+          <li>Grid lines خفية</li>
+          <li>Gradient glow effects</li>
+          <li>Clean geometric shapes</li>
+        </ul>
+      </div>
+      <div class="brand-card">
+        <h4>🚫 اللي مش من هويتنا</h4>
+        <ul>
+          <li>ألوان فرح أو pastel</li>
+          <li>White backgrounds</li>
+          <li>Cartoonish illustrations</li>
+          <li>Clutter أو تفاصيل كتير</li>
+          <li>Generic stock photo feel</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOL GUIDE -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-num">🛠️</div>
+      <div>
+        <h2 class="section-title">دليل استخدام الـ Tools</h2>
+        <p class="section-sub">اختار الأداة الصح للمهمة الصح</p>
+      </div>
+    </div>
+    <div class="tools-grid">
+      <div class="tool-card">
+        <span class="tool-icon">🖼️</span>
+        <h3 class="tool-name">Midjourney</h3>
+        <p class="tool-best">الأفضل لـ: Visual Art & Mood</p>
+        <ul class="tool-tips">
+          <li>استخدم --ar 9:16 للريلز</li>
+          <li>استخدم --ar 1:1 للبوست</li>
+          <li>أضف --v 6.1 دايماً</li>
+          <li>--style raw للمظهر الواقعي</li>
+          <li>--q 2 للجودة العالية</li>
+        </ul>
+      </div>
+      <div class="tool-card">
+        <span class="tool-icon">⚡</span>
+        <h3 class="tool-name">DALL·E 3</h3>
+        <p class="tool-best">الأفضل لـ: Text-based Visuals</p>
+        <ul class="tool-tips">
+          <li>بيفهم العربي أحسن</li>
+          <li>ممتاز للـ infographics</li>
+          <li>أضف dimensions محددة</li>
+          <li>اطلب "no watermark"</li>
+          <li>Photorealistic style</li>
+        </ul>
+      </div>
+      <div class="tool-card">
+        <span class="tool-icon">🎨</span>
+        <h3 class="tool-name">Adobe Firefly</h3>
+        <p class="tool-best">الأفضل لـ: Brand-safe Designs</p>
+        <ul class="tool-tips">
+          <li>Commercially safe</li>
+          <li>ممتاز للـ mockups</li>
+          <li>Adobe workflow integration</li>
+          <li>Generative Fill للتعديل</li>
+          <li>Vector output option</li>
+        </ul>
+      </div>
+      <div class="tool-card">
+        <span class="tool-icon">🚀</span>
+        <h3 class="tool-name">Leonardo AI</h3>
+        <p class="tool-best">الأفضل لـ: Consistent Characters</p>
+        <ul class="tool-tips">
+          <li>ممتاز لـ brand consistency</li>
+          <li>Fine-tuning models</li>
+          <li>Batch generation</li>
+          <li>Motion للفيديوهات</li>
+          <li>Canvas editor built-in</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMPTS -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-num">01</div>
+      <div>
+        <h2 class="section-title">الـ Prompts الـ 12 الكاملة</h2>
+        <p class="section-sub">كل بروبت محدد بالـ Platform والـ Format والـ Use Case</p>
+      </div>
+    </div>
+
+    <!-- PROMPT 1 -->
+    <div class="prompt-card">
+      <div class="prompt-header">
+        <div class="prompt-info">
+          <div class="prompt-num">01</div>
+          <div>
+            <div class="prompt-title">Launch Announcement — إعلان الإطلاق</div>
+            <div class="prompt-use">بوست إعلان الـ Drop المفاجئ</div>
+          </div>
+        </div>
+        <div class="prompt-tags">
+          <span class="prompt-tag">REELS COVER</span>
+          <span class="prompt-tag">9:16</span>
+          <span class="prompt-tag">Midjourney</span>
+        </div>
+      </div>
+      <div class="prompt-body">
+        <div class="prompt-label">PROMPT TEXT</div>
+        <div class="prompt-text">A <span class="highlight">dramatic dark luxury launch announcement visual</span>, deep space-black background (#06060F) with subtle dark navy gradient, a <span class="accent">glowing golden geometric diamond/hexagon emblem</span> centered and radiating light beams, Arabic calligraphy text placeholder area at top reading "HBS Creator Partnership", <span class="style">cinematic gold particle dust floating upward</span>, thin gold grid lines overlay, bottom third has a clean white text zone, overall mood: <span class="highlight">powerful, exclusive, high-stakes reveal</span>, inspired by luxury tech brand launches, <span class="style">cinematic lighting, volumetric glow, ultra-sharp 8K quality</span>, --ar 9:16 --v 6.1 --style raw --q 2</div>
+        <button class="copy-btn" onclick="navigator.clipboard.writeText(this.previousElementSibling.innerText)">📋 كوبي الـ Prompt</button>
+        <div class="prompt-notes">
+          <h5>💡 ملاحظات للديزاينر</h5>
+          <ul>
+            <li>بعد ما تجيب الصورة، حط عليها النص: "هنموّل كورسك بالكامل" بخط Tajawal Bold</li>
+            <li>اللوجو في أعلى اليسار — مش في وسط الصورة</li>
+            <li>حط countdown timer أو "48 ساعة بس" بلون ذهبي في الأسفل</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROMPT 2 -->
+    <div class="prompt-card">
+      <div class="prompt-header">
+        <div class="prompt-info">
+          <div class="prompt-num">02</div>
+          <div>
+            <div class="prompt-title">FOMO Counter — عداد الطلبات</div>
+            <div class="prompt-use">ستوري بيعرض أرقام الطلبات الحية</div>
+          </div>
+        </div>
+        <div class="prompt-tags">
+          <span class="prompt-tag">STORY</span>
+          <span class="prompt-tag">9:16</span>
+          <span class="prompt-tag">DALL·E 3</span>
+        </div>
+      </div>
+      <div class="prompt-body">
+        <div class="prompt-label">PROMPT TEXT</div>
+        <div class="prompt-text">A <span class="highlight">sleek dark dashboard-style social media story</span>, very dark navy background, center features a <span class="accent">large glowing golden number counter display</span> showing "500+" in massive Cinzel serif font with gold neon glow effect, surrounded by small animated-style spark/pulse circles in gold, top shows "HBS Creator Partnership" in small gold caps, bottom shows Arabic text area "[N] طلب تقديم — الباب يقفل خلال [X]", <span class="style">subtle animated noise texture overlay</span>, two thin horizontal gold lines framing the counter, overall feel: <span class="highlight">real-time data dashboard, exclusive access, urgency</span>, clean minimal layout, --ar 9:16 --v 6.1</div>
+        <button class="copy-btn" onclick="navigator.clipboard.writeText(this.previousElementSibling.innerText)">📋 كوبي الـ Prompt</button>
+        <div class="prompt-notes">
+          <h5>💡 ملاحظات للديزاينر</h5>
+          <ul>
+            <li>الرقم يتغير كل 6 ساعات — امعل template تقدر تعدل الرقم فيه بسهولة</li>
+            <li>أضف Countdown Sticker فوق الصورة في الـ Instagram Stories</li>
+            <li>حط "🔴 LIVE" badge في أعلى اليمين عشان يحسسوا إنه real-time</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROMPT 3 -->
+    <div class="prompt-card">
+      <div class="prompt-header">
+        <div class="prompt-info">
+          <div class="prompt-num">03</div>
+          <div>
+            <div class="prompt-title">Rejection Drama — بوست الرفض</div>
+            <div class="prompt-use">محتوى "رفضنا 97% من المتقدمين"</div>
+          </div>
+        </div>
+        <div class="prompt-tags">
+          <span class="prompt-tag">REEL COVER</span>
+          <span class="prompt-tag">1:1 + 9:16</span>
+          <span class="prompt-tag">Midjourney</span>
+        </div>
+      </div>
+      <div class="prompt-body">
+        <div class="prompt-label">PROMPT TEXT</div>
+        <div class="prompt-text">A <span class="highlight">dramatic editorial visual for social media</span>, dark luxury aesthetic, center shows a <span class="accent">large bold red X mark crossed over a shadowed document/application form</span>, the X is in deep crimson-red (#CC2222) with subtle glow, background is jet black with fine gold geometric grid pattern, <span class="style">top has HBS gold geometric logo mark</span>, bold white Arabic number "97%" appears in massive font at right, cinematic contrast lighting — dark shadows dramatic angles, small text reads "من 500+ طلب — قبلنا 15 بس", <span class="highlight">mood: exclusive, high-stakes selection, power</span>, cinematic photography style, --ar 1:1 --v 6.1 --style raw</div>
+        <button class="copy-btn" onclick="navigator.clipboard.writeText(this.previousElementSibling.innerText)">📋 كوبي الـ Prompt</button>
+        <div class="prompt-notes">
+          <h5>💡 ملاحظات للديزاينر</h5>
+          <ul>
+            <li>اللون الأحمر يظهر بس في الـ X — باقي الصورة ذهبي وأسود</li>
+            <li>في النسخة 9:16، حط "ليه رفضنا 97%؟" كـ hook text في الأسفل</li>
+            <li>استخدم الصورة دي كـ thumbnail للريلز مش كإعلان مدفوع</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROMPT 4 -->
+    <div class="prompt-card">
+      <div class="prompt-header">
+        <div class="prompt-info">
+          <div class="prompt-num">04</div>
+          <div>
+            <div class="prompt-title">Partnership vs. Service — مقارنة</div>
+            <div class="prompt-use">كاروسيل مقارنة HBS vs النظام التقليدي</div>
+          </div>
+        </div>
+        <div class="prompt-tags">
+          <span class="prompt-tag">CAROUSEL SLIDE</span>
+          <span class="prompt-tag">1:1</span>
+          <span class="prompt-tag">Adobe Firefly</span>
+        </div>
+      </div>
+      <div class="prompt-body">
+        <div class="prompt-label">PROMPT TEXT</div>
+        <div class="prompt-text">A <span class="highlight">clean split-screen comparison infographic slide</span>, dark navy background (#0C0C1E), left half shows faded gray muted visuals representing "traditional service" with a subtle ❌ overlay, right half shows vibrant gold-lit visuals representing "HBS partnership" with ✓ checkmark, <span class="accent">a thin gold vertical line divides the two halves</span>, top labels: "النظام التقليدي" in gray muted text left, "شراكة HBS" in bold gold text right, minimalist luxury design, <span class="style">subtle radial gold glow emanating from the right side</span>, bottom has blank space for text overlay, --ar 1:1 --v 6.1</div>
+        <button class="copy-btn" onclick="navigator.clipboard.writeText(this.previousElementSibling.innerText)">📋 كوبي الـ Prompt</button>
+        <div class="prompt-notes">
+          <h5>💡 ملاحظات للديزاينر</h5>
+          <ul>
+            <li>امعل 7 شرائح — واحدة لكل سطر في جدول المقارنة</li>
+            <li>الشريحة الأخيرة: "الفرق مش في السعر — في المصلحة المشتركة"</li>
+            <li>استخدم نفس الـ template بس بدّل النص في كل شريحة</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROMPT 5 -->
+    <div class="prompt-card">
+      <div class="prompt-header">
+        <div class="prompt-info">
+          <div class="prompt-num">05</div>
+          <div>
+            <div class="prompt-title">Money & Growth Visual</div>
+            <div class="prompt-use">محتوى الأرقام والمبيعات — "180,000 جنيه"</div>
+          </div>
+        </div>
+        <div class="prompt-tags">
+          <span class="prompt-tag">REEL COVER</span>
+          <span class="prompt-tag">9:16</span>
+          <span class="prompt-tag">Midjourney</span>
+        </div>
+      </div>
+      <div class="prompt-body">
+        <div class="prompt-label">PROMPT TEXT</div>
+        <div class="prompt-text">A <span class="highlight">luxury financial success visual for social media</span>, deep black background with dark navy vignette, <span class="accent">an upward-trending golden graph/chart line glowing brightly in center-left</span>, Egyptian pound (EGP) symbol or dollar sign rendered in 3D liquid gold material, <span class="style">gold particle rain/confetti falling from above</span>, bottom shows revenue stats card: clean dark card with white numbers, overall mood: <span class="highlight">achievement, wealth building, real results</span>, cinematic lighting, lens flare subtly on the graph peak, professional financial brand aesthetic, Arabic text area at top and bottom, --ar 9:16 --v 6.1 --style raw --q 2</div>
+        <button class="copy-btn" onclick="navigator.clipboard.writeText(this.previousElementSibling.innerText)">📋 كوبي الـ Prompt</button>
+        <div class="prompt-notes">
+          <h5>💡 ملاحظات للديزاينر</h5>
+          <ul>
+            <li>متحطش "ضمان" أو "مضمون" — بس حط أرقام حقيقية</li>
+            <li>النمبر في الوسط يكون كبير جداً — 180K بارزة</li>
+            <li>حط ملاحظة صغيرة في الأسفل: "نتائج فعلية - تتفاوت حسب الحالة"</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROMPT 6 -->
+    <div class="prompt-card">
+      <div class="prompt-header">
+        <div class="prompt-info">
+          <div class="prompt-num">06</div>
+          <div>
+            <div class="prompt-title">Behind The Scenes Thumbnail</div>
+            <div class="prompt-use">كواليس الاختيار والاجتماعات</div>
+          </div>
+        </div>
+        <div class="prompt-tags">
+          <span class="prompt-tag">REEL COVER</span>
+          <span class="prompt-tag">16:9 + 9:16</span>
+          <span class="prompt-tag">Leonardo AI</span>
+        </div>
+      </div>
+      <div class="prompt-body">
+        <div class="prompt-label">PROMPT TEXT</div>
+        <div class="prompt-text">A <span class="highlight">moody behind-the-scenes corporate meeting room photo</span>, dark dramatic lighting, silhouettes of 2-3 people sitting around a minimal dark conference table, <span class="accent">single warm golden spotlight from above casting dramatic shadows</span>, laptop screens glowing with data/graphs in gold/blue tones, slight motion blur for cinematic feel, <span class="style">atmosphere: secretive, high-stakes decision making, exclusive</span>, black walls, minimal modern Egyptian corporate office setting, subtle HBS logo watermark in corner, --ar 9:16 --v 6.1 --style raw --q 2</div>
+        <button class="copy-btn" onclick="navigator.clipboard.writeText(this.previousElementSibling.innerText)">📋 كوبي الـ Prompt</button>
+        <div class="prompt-notes">
+          <h5>💡 ملاحظات للديزاينر</h5>
+          <ul>
+            <li>السيلويتات مش وشوش واضحة — ده مقصود عشان يحسسوا بالغموض</li>
+            <li>حط caption: "كواليس اجتماع اختيار الـ 10 النهائيين"</li>
+            <li>في نسخة الـ Reel، الصورة دي تكون الـ Thumbnail مش الـ Cover</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROMPT 7 -->
+    <div class="prompt-card">
+      <div class="prompt-header">
+        <div class="prompt-info">
+          <div class="prompt-num">07</div>
+          <div>
+            <div class="prompt-title">Creator Journey Mockup</div>
+            <div class="prompt-use">قبل وبعد — منصة صانع المحتوى</div>
+          </div>
+        </div>
+        <div class="prompt-tags">
+          <span class="prompt-tag">CAROUSEL SLIDE</span>
+          <span class="prompt-tag">4:5</span>
+          <span class="prompt-tag">Adobe Firefly</span>
+        </div>
+      </div>
+      <div class="prompt-body">
+        <div class="prompt-label">PROMPT TEXT</div>
+        <div class="prompt-text">A <span class="highlight">premium device mockup showcase</span>, dark background, floating MacBook Pro and iPhone mockups displaying a <span class="accent">clean online learning platform interface</span> in dark theme with gold accents, the LMS platform shows video lessons, student progress bars in gold, course thumbnails, <span class="style">holographic light reflections on device screens</span>, dramatic angled perspective shot, floating abstract geometric shapes in gold around devices, mood: <span class="highlight">professional, premium EdTech platform, aspirational</span>, photorealistic 3D render quality, --ar 4:5 --v 6.1 --q 2</div>
+        <button class="copy-btn" onclick="navigator.clipboard.writeText(this.previousElementSibling.innerText)">📋 كوبي الـ Prompt</button>
+        <div class="prompt-notes">
+          <h5>💡 ملاحظات للديزاينر</h5>
+          <ul>
+            <li>استخدم Mockup generator زي Smartmockups.com لنتيجة أحسن</li>
+            <li>حط اسم الشريك الحقيقي على الـ Platform بعد ما تتعامل معاه</li>
+            <li>في الكاروسيل: شريحة "قبل" (بدون منصة) وشريحة "بعد" (مع المنصة)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROMPT 8 -->
+    <div class="prompt-card">
+      <div class="prompt-header">
+        <div class="prompt-info">
+          <div class="prompt-num">08</div>
+          <div>
+            <div class="prompt-title">Ad Creative — إعلان Awareness</div>
+            <div class="prompt-use">إعلان Reels للـ Meta — أسبوع 1-2</div>
+          </div>
+        </div>
+        <div class="prompt-tags">
+          <span class="prompt-tag">AD CREATIVE</span>
+          <span class="prompt-tag">9:16</span>
+          <span class="prompt-tag">Midjourney</span>
+        </div>
+      </div>
+      <div class="prompt-body">
+        <div class="prompt-label">PROMPT TEXT</div>
+        <div class="prompt-text">A <span class="highlight">scroll-stopping social media ad visual</span>, extreme close-up of an open laptop keyboard with a single <span class="accent">glowing gold key that reads "LAUNCH" with warm light emanating from it</span>, surrounding keys in shadow, dark dramatic background, shallow depth of field, <span class="style">golden bokeh lights in the blurred background suggesting success and wealth</span>, Arabic text overlay area at top: "ابني كورسك من غير ما تدفع قرش", mood: <span class="highlight">opportunity, action, exclusive access</span>, professional commercial photography style, high contrast, cinematic color grading dark teal shadows + warm gold highlights, --ar 9:16 --v 6.1 --style raw --q 2</div>
+        <button class="copy-btn" onclick="navigator.clipboard.writeText(this.previousElementSibling.innerText)">📋 كوبي الـ Prompt</button>
+        <div class="prompt-notes">
+          <h5>💡 ملاحظات للديزاينر</h5>
+          <ul>
+            <li>أول 3 ثواني في الريلز: الصورة دي مع موسيقى tension</li>
+            <li>امعل نسخة بدون أي نص — خلّي الـ Editor يحط النص في الـ video</li>
+            <li>Test الـ Ad على iOS وAndroid قبل الإطلاق</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROMPT 9 -->
+    <div class="prompt-card">
+      <div class="prompt-header">
+        <div class="prompt-info">
+          <div class="prompt-num">09</div>
+          <div>
+            <div class="prompt-title">Social Proof — شهادة شريك</div>
+            <div class="prompt-use">تصميم كارت الشهادات</div>
+          </div>
+        </div>
+        <div class="prompt-tags">
+          <span class="prompt-tag">TESTIMONIAL</span>
+          <span class="prompt-tag">1:1 + 4:5</span>
+          <span class="prompt-tag">DALL·E 3</span>
+        </div>
+      </div>
+      <div class="prompt-body">
+        <div class="prompt-label">PROMPT TEXT</div>
+        <div class="prompt-text">A <span class="highlight">luxury testimonial card design</span>, dark navy card (#0C0C1E) with <span class="accent">gold border frame (1px solid #C9A84C)</span>, top-left large gold quotation mark ("), center has a circular profile photo placeholder with gold ring border, name and title below in white and gold, star rating 5/5 in gold stars, <span class="style">testimonial text area in white Tajawal font style</span>, bottom has HBS Group logo in small gold, subtle gradient glow at card edges, overall feel: <span class="highlight">premium review, trusted voice, authentic endorsement</span>, clean minimal luxury design, --ar 1:1 --v 6.1</div>
+        <button class="copy-btn" onclick="navigator.clipboard.writeText(this.previousElementSibling.innerText)">📋 كوبي الـ Prompt</button>
+        <div class="prompt-notes">
+          <h5>💡 ملاحظات للديزاينر</h5>
+          <ul>
+            <li>امعل template في Canva أو Figma بناءً على الـ Design ده</li>
+            <li>حط الصورة الحقيقية للشريك مش placeholder</li>
+            <li>الشهادة لازم تبقى حقيقية بكلامه هو — متعدلش المعنى</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROMPT 10 -->
+    <div class="prompt-card">
+      <div class="prompt-header">
+        <div class="prompt-info">
+          <div class="prompt-num">10</div>
+          <div>
+            <div class="prompt-title">LinkedIn Banner — الغلاف</div>
+            <div class="prompt-use">غلاف LinkedIn Page لـ HBS Creator Partnership</div>
+          </div>
+        </div>
+        <div class="prompt-tags">
+          <span class="prompt-tag">BANNER</span>
+          <span class="prompt-tag">4:1 LinkedIn</span>
+          <span class="prompt-tag">Adobe Firefly</span>
+        </div>
+      </div>
+      <div class="prompt-body">
+        <div class="prompt-label">PROMPT TEXT</div>
+        <div class="prompt-text">A <span class="highlight">professional LinkedIn company page banner</span>, 1584x396px dimensions, deep dark navy to black gradient background from left to right, left third: <span class="accent">HBS geometric gold logo placeholder large</span>, center: thin gold vertical divider line, center-right: bold white Arabic text layout area "HBS Creator Partnership" in Cinzel-style serif + subtitle in Tajawal, right third: <span class="style">abstract gold geometric network/connection nodes visualization</span> representing the creator ecosystem, overall: premium enterprise professional LinkedIn aesthetic, corporate dark luxury, no clutter, --ar 4:1 --v 6.1</div>
+        <button class="copy-btn" onclick="navigator.clipboard.writeText(this.previousElementSibling.innerText)">📋 كوبي الـ Prompt</button>
+        <div class="prompt-notes">
+          <h5>💡 ملاحظات للديزاينر</h5>
+          <ul>
+            <li>الـ Banner للـ LinkedIn لازم يكون 1584 x 396 بالظبط</li>
+            <li>حط الـ Tagline الرسمي: "نحوّل المحتوى لبيزنس — من غير ما تدفع قرش"</li>
+            <li>امعل نسخة للـ Facebook Cover بنفس الهوية (820 x 312)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROMPT 11 -->
+    <div class="prompt-card">
+      <div class="prompt-header">
+        <div class="prompt-info">
+          <div class="prompt-num">11</div>
+          <div>
+            <div class="prompt-title">Countdown Timer Story</div>
+            <div class="prompt-use">ستوري إغلاق الباب — FOMO Maximum</div>
+          </div>
+        </div>
+        <div class="prompt-tags">
+          <span class="prompt-tag">STORY</span>
+          <span class="prompt-tag">9:16</span>
+          <span class="prompt-tag">Midjourney</span>
+        </div>
+      </div>
+      <div class="prompt-body">
+        <div class="prompt-label">PROMPT TEXT</div>
+        <div class="prompt-text">A <span class="highlight">high-urgency countdown story design</span>, pure black background, center features a <span class="accent">large analog clock face rendered in 3D gold with dramatic red second hand</span>, clock glowing with warm light against the dark, clock reads showing urgency time (10:48), <span class="style">subtle red glow mixed with gold around the clock edges suggesting time is running out</span>, top text area: "الباب بيقفل" in large bold Arabic, bottom: "اتقدم دلوقتي أو خسرت الفرصة" in white Tajawal, small HBS logo top corner, mood: <span class="highlight">maximum urgency, last chance, act now</span>, cinematic dramatic lighting, --ar 9:16 --v 6.1 --style raw</div>
+        <button class="copy-btn" onclick="navigator.clipboard.writeText(this.previousElementSibling.innerText)">📋 كوبي الـ Prompt</button>
+        <div class="prompt-notes">
+          <h5>💡 ملاحظات للديزاينر</h5>
+          <ul>
+            <li>أضف Instagram Countdown Sticker فوق الصورة دي مباشرةً</li>
+            <li>انشر الستوري دي في آخر 6 ساعات قبل الإغلاق بالظبط</li>
+            <li>امعل سلسلة 3 ستوريز: 24h → 6h → 1h قبل الإغلاق</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROMPT 12 -->
+    <div class="prompt-card">
+      <div class="prompt-header">
+        <div class="prompt-info">
+          <div class="prompt-num">12</div>
+          <div>
+            <div class="prompt-title">Final 3 Announcement</div>
+            <div class="prompt-use">إعلان اختيار الـ 3 شركاء النهائيين</div>
+          </div>
+        </div>
+        <div class="prompt-tags">
+          <span class="prompt-tag">HERO VISUAL</span>
+          <span class="prompt-tag">1:1 + 9:16</span>
+          <span class="prompt-tag">Midjourney</span>
+        </div>
+      </div>
+      <div class="prompt-body">
+        <div class="prompt-label">PROMPT TEXT</div>
+        <div class="prompt-text">A <span class="highlight">triumphant final selection announcement visual</span>, dark dramatic background with upward light beams in gold, <span class="accent">three gold trophy/star medallion icons arranged in a row</span> with the center one elevated higher (podium arrangement), each medallion glowing with warm cinematic light, <span class="style">gold confetti and particle shower from above, dramatic celebratory atmosphere</span>, bottom text area: "الـ 3 الفائزون اتاختاروا" in bold Arabic, subtle cheering crowd silhouettes in the extreme dark background, HBS emblem glowing at top center, mood: <span class="highlight">celebration, elite achievement, historic moment</span>, cinematic awards ceremony aesthetic, --ar 1:1 --v 6.1 --style raw --q 2</div>
+        <button class="copy-btn" onclick="navigator.clipboard.writeText(this.previousElementSibling.innerText)">📋 كوبي الـ Prompt</button>
+        <div class="prompt-notes">
+          <h5>💡 ملاحظات للديزاينر</h5>
+          <ul>
+            <li>امعل نسخة ثانية بصور الـ 3 شركاء الحقيقيين بعد الاختيار</li>
+            <li>الريلز اللي فيه إعلان الفائزين يكون عنده thumbnail بالـ Design ده</li>
+            <li>ده أقوى viral content في المبادرة كلها — استثمر فيه</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+</div>
+
+<footer style="position:relative;z-index:1;text-align:center;padding:40px 24px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;">
+  <p>HBS Group · <a href="https://hbs-group.xyz" target="_blank" style="color:var(--gold);text-decoration:none">hbs-group.xyz</a> · <a href="index.html" style="color:var(--gold);text-decoration:none">← رجوع للرئيسية</a></p>
+</footer>
+
+</body>
+</html>

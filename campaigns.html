@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الحملات التسويقية — كوبي مصري بشري | HBS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #06060f;
+    --bg2: #0c0c1e;
+    --bg3: #111128;
+    --gold: #C9A84C;
+    --gold2: #E8C96A;
+    --gold3: rgba(201,168,76,0.1);
+    --text: #f0f0f8;
+    --muted: #7878a0;
+    --border: rgba(201,168,76,0.18);
+    --red: #e05555;
+    --green: #55c489;
+    --blue: #5599ee;
+    --orange: #e09a44;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Tajawal', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background: radial-gradient(ellipse 70% 50% at 30% 30%, rgba(201,168,76,0.04) 0%, transparent 60%);
+    pointer-events: none; z-index: 0;
+  }
+
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    padding: 16px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(6,6,15,0.9); backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-back { color: var(--gold); text-decoration: none; font-size: 14px; font-weight: 700; }
+  .nav-badge { background: var(--gold3); border: 1px solid var(--border); color: var(--gold); padding: 5px 14px; border-radius: 100px; font-size: 11px; font-weight: 700; }
+
+  .page-header {
+    position: relative; z-index: 1;
+    text-align: center; padding: 80px 24px 60px;
+    border-bottom: 1px solid var(--border);
+  }
+  .page-eyebrow { display: inline-block; font-size: 11px; color: var(--gold); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 20px; font-weight: 700; }
+  .page-title { font-family: 'Cinzel', serif; font-size: clamp(28px, 4.5vw, 58px); font-weight: 700; line-height: 1.15; margin-bottom: 16px; }
+  .page-title span { color: var(--gold); }
+  .page-sub { font-size: 15px; color: var(--muted); max-width: 600px; margin: 0 auto; }
+
+  /* NAV TABS */
+  .tabs-bar {
+    position: relative; z-index: 2;
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 0 48px;
+    display: flex; gap: 0;
+    overflow-x: auto;
+  }
+  .tab {
+    padding: 16px 24px;
+    font-size: 13px; font-weight: 700;
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .tab:hover, .tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* CONTENT */
+  .content { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; padding: 60px 24px 100px; }
+  .section { margin-bottom: 80px; }
+  .section-header {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 36px; padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; flex-shrink: 0;
+  }
+  .section-title { font-size: 26px; font-weight: 900; }
+  .section-sub { font-size: 14px; color: var(--muted); margin-top: 4px; }
+
+  /* COPY CARD */
+  .copy-card {
+    background: var(--bg2); border: 1px solid var(--border); border-radius: 18px;
+    margin-bottom: 24px; overflow: hidden;
+  }
+  .copy-header {
+    background: var(--bg3); padding: 16px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 10px;
+  }
+  .copy-meta { display: flex; align-items: center; gap: 12px; }
+  .copy-type-badge {
+    padding: 4px 12px; border-radius: 6px; font-size: 10px; font-weight: 900;
+    letter-spacing: 1px; text-transform: uppercase;
+  }
+  .badge-reel { background: rgba(224,85,85,0.15); border: 1px solid rgba(224,85,85,0.3); color: var(--red); }
+  .badge-post { background: rgba(85,153,238,0.15); border: 1px solid rgba(85,153,238,0.3); color: var(--blue); }
+  .badge-story { background: rgba(201,168,76,0.15); border: 1px solid var(--border); color: var(--gold); }
+  .badge-dm { background: rgba(85,196,137,0.15); border: 1px solid rgba(85,196,137,0.3); color: var(--green); }
+  .badge-ad { background: rgba(224,154,68,0.15); border: 1px solid rgba(224,154,68,0.3); color: var(--orange); }
+  .badge-caption { background: rgba(160,120,224,0.15); border: 1px solid rgba(160,120,224,0.3); color: #c088ff; }
+  .copy-title-text { font-size: 15px; font-weight: 900; }
+  .copy-platform { font-size: 11px; color: var(--muted); }
+  .copy-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .copy-tag { background: var(--bg); border: 1px solid rgba(255,255,255,0.08); color: var(--muted); padding: 3px 10px; border-radius: 4px; font-size: 10px; }
+
+  .copy-body { padding: 28px; }
+  .copy-text {
+    background: #070710;
+    border: 1px solid rgba(201,168,76,0.1);
+    border-radius: 12px; padding: 24px 28px;
+    font-size: 16px; line-height: 1.9;
+    white-space: pre-wrap;
+    margin-bottom: 16px;
+    border-right: 3px solid var(--gold);
+  }
+  .copy-text .emphasis { font-weight: 900; color: var(--gold2); }
+  .copy-text .hook-line { font-size: 18px; font-weight: 900; color: var(--text); }
+  .copy-text .cta { color: var(--gold); font-weight: 900; }
+  .copy-text .emoji { }
+
+  .copy-btn {
+    background: var(--gold3); border: 1px solid var(--border); color: var(--gold);
+    padding: 8px 18px; border-radius: 8px; font-size: 12px; font-weight: 700;
+    cursor: pointer; font-family: 'Tajawal', sans-serif; transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 6px; margin-left: 8px;
+  }
+  .copy-btn:hover { background: var(--gold); color: #000; }
+  .copy-btn-sec {
+    background: transparent; border: 1px solid var(--border); color: var(--muted);
+    padding: 8px 18px; border-radius: 8px; font-size: 12px; font-weight: 700;
+    cursor: pointer; font-family: 'Tajawal', sans-serif; transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .copy-btn-sec:hover { border-color: var(--gold); color: var(--gold); }
+
+  .copy-notes {
+    background: var(--gold3); border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px 18px; margin-top: 14px;
+  }
+  .copy-notes strong { color: var(--gold); }
+  .copy-notes p { font-size: 13px; color: var(--muted); }
+
+  /* SCRIPT FORMAT */
+  .script-block {
+    background: #070710; border: 1px solid rgba(201,168,76,0.1);
+    border-radius: 12px; padding: 24px;
+    margin-bottom: 16px;
+  }
+  .script-time { font-size: 10px; color: var(--gold); font-weight: 700; letter-spacing: 2px; margin-bottom: 6px; display: block; }
+  .script-type { font-size: 11px; color: var(--muted); margin-bottom: 10px; }
+  .script-line { font-size: 16px; line-height: 1.8; color: var(--text); }
+  .script-action { font-size: 13px; color: var(--blue); font-style: italic; margin-top: 6px; }
+
+  /* CAMPAIGN OVERVIEW */
+  .campaign-card {
+    background: var(--bg2); border: 1px solid var(--border); border-radius: 16px;
+    padding: 28px; margin-bottom: 20px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+  }
+  .campaign-info h3 { font-size: 20px; font-weight: 900; margin-bottom: 8px; }
+  .campaign-info p { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+  .campaign-kpis { display: flex; flex-wrap: wrap; gap: 8px; }
+  .kpi-item { background: var(--bg3); border: 1px solid var(--border); padding: 6px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; color: var(--gold); }
+  .campaign-budget { background: var(--bg3); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+  .campaign-budget .amount { font-family: 'Cinzel', serif; font-size: 32px; font-weight: 700; color: var(--gold); }
+  .campaign-budget .label { font-size: 12px; color: var(--muted); }
+
+  /* GRID */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  
+  @media(max-width:768px) {
+    nav { padding: 14px 20px; }
+    .tabs-bar { padding: 0 20px; }
+    .campaign-card { grid-template-columns: 1fr; }
+    .two-col { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-back">← الرئيسية</a>
+  <span class="nav-badge">03 — Egyptian Copy & Campaigns</span>
+</nav>
+
+<header class="page-header">
+  <p class="page-eyebrow">03 — MARKETING CAMPAIGNS & COPYWRITING</p>
+  <h1 class="page-title">الحملات التسويقية<br><span>كوبي مصري بشري</span></h1>
+  <p class="page-sub">30+ قطعة كوبي جاهزة — ريلز، بوستات، ستوريز، DMs، وإعلانات مدفوعة. كل حاجة بلهجة مصرية حقيقية مش روبوتية.</p>
+</header>
+
+<div class="tabs-bar">
+  <a href="#reels" class="tab">🎬 سكريبتات ريلز</a>
+  <a href="#posts" class="tab">📝 بوستات ومحتوى</a>
+  <a href="#stories" class="tab">📖 ستوريز</a>
+  <a href="#dms" class="tab">💬 DMs وكوميونيتي</a>
+  <a href="#ads" class="tab">🎯 إعلانات مدفوعة</a>
+  <a href="#captions" class="tab">✍️ كابشنز</a>
+</div>
+
+<div class="content">
+
+  <!-- REELS SCRIPTS -->
+  <section class="section" id="reels">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(224,85,85,0.15)">🎬</div>
+      <div>
+        <h2 class="section-title">سكريبتات الريلز الكاملة</h2>
+        <p class="section-sub">6 سكريبتات جاهزة للتصوير — بالـ Hook والـ Body والـ CTA</p>
+      </div>
+    </div>
+
+    <!-- REEL 1: LAUNCH -->
+    <div class="copy-card">
+      <div class="copy-header">
+        <div class="copy-meta">
+          <span class="copy-type-badge badge-reel">REEL SCRIPT</span>
+          <div>
+            <div class="copy-title-text">ريلز الإطلاق — الـ Drop المفاجئ</div>
+            <div class="copy-platform">Instagram + TikTok · 45-60 ثانية · السبت الأول</div>
+          </div>
+        </div>
+        <div class="copy-tags">
+          <span class="copy-tag">Controlled Chaos</span>
+          <span class="copy-tag">Launch</span>
+        </div>
+      </div>
+      <div class="copy-body">
+        <div class="script-block">
+          <span class="script-time">0:00 — 0:03 ● HOOK</span>
+          <p class="script-type">وجه كاميرا مباشرة — قاطع — ثقة تامة</p>
+          <p class="script-line">💬 <strong>"إحنا قررنا نموّل كورسك بالكامل... بس مش لكل الناس."</strong></p>
+        </div>
+        <div class="script-block">
+          <span class="script-time">0:03 — 0:20 ● BRIDGE</span>
+          <p class="script-type">إيقاع سريع — قطع كل 3-4 ثواني</p>
+          <p class="script-line">💬 "اسمع كويس — HBS Group دلوقتي بتدور على 3 صناع محتوى بس.<br>
+مش 10، مش 20 — 3 بس.<br>
+وإحنا هنبني معاهم منصة كورسات كاملة:<br>المنصة، الإعلانات، فريق المبيعات — على حسابنا إحنا."</p>
+        </div>
+        <div class="script-block">
+          <span class="script-time">0:20 — 0:40 ● QUALIFICATION</span>
+          <p class="script-type">تبطأ — تبص للكاميرا</p>
+          <p class="script-line">💬 "إنت مش محتاج تدفع قرش واحد.<br>
+كل اللي محتاجه إنت: المحتوى بتاعك.<br>
+إحنا بنعمل الباقي.<br><br>
+بس — ومفيش بس تانية —<br>لازم يكون عندك 5 آلاف متابع على الأقل، وعندك خبرة حقيقية في مجالك."</p>
+        </div>
+        <div class="script-block">
+          <span class="script-time">0:40 — 0:55 ● URGENCY + CTA</span>
+          <p class="script-type">أسرع — طاقة عالية</p>
+          <p class="script-line">💬 "الباب هيفضل مفتوح 48 ساعة بس — بعدها خلاص.<br>
+اللينك في البايو — قدّم دلوقتي قبل ما الأماكن تخلص."</p>
+          <p class="script-action">📌 [Show screen with application link — حط اللينك في الشاشة]</p>
+        </div>
+        <button class="copy-btn" onclick="copyText('reel1')">📋 كوبي السكريبت</button>
+        <div class="copy-notes">
+          <strong>📌 ملاحظات التصوير:</strong>
+          <p>• الإضاءة: Side lighting أو Ring light — مش overhead<br>
+          • الخلفية: بلين بلاك أو مكتب نظيف — مش فوضوية<br>
+          • اللبس: Smart casual — مش hoodie مش suit — المتوسط المعبر<br>
+          • أول 3 ثواني: بلا موسيقى — الصوت وبس — خلّيه يتوقف</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- REEL 2: PAIN -->
+    <div class="copy-card">
+      <div class="copy-header">
+        <div class="copy-meta">
+          <span class="copy-type-badge badge-reel">REEL SCRIPT</span>
+          <div>
+            <div class="copy-title-text">ريلز الألم — "ليه الكورس بتاعك بيفشل؟"</div>
+            <div class="copy-platform">Instagram + TikTok · 45-60 ثانية · أسبوع 1-2</div>
+          </div>
+        </div>
+        <div class="copy-tags"><span class="copy-tag">Pain Content</span><span class="copy-tag">Authority</span></div>
+      </div>
+      <div class="copy-body">
+        <div class="script-block">
+          <span class="script-time">0:00 — 0:04 ● HOOK</span>
+          <p class="script-line">💬 <strong>"عارف ليه الكورس بتاعك هيجيب صفر مبيعات رغم إن محتواك تمام؟"</strong></p>
+        </div>
+        <div class="script-block">
+          <span class="script-time">0:04 — 0:25 ● THE PROBLEM</span>
+          <p class="script-line">💬 "الناس بتفتكر إن المشكلة في المحتوى.<br>
+فيعملوا محتوى أحسن.<br>
+أو في الديزاين — فيصرفوا على شكل الكورس.<br>
+أو في السعر — فيبيعوا برخيص.<br><br>
+كل ده غلط.<br>
+المشكلة الحقيقية؟ <strong>Sales Funnel.</strong><br>
+مفيش صفحة بيع قوية — مفيش فريق مبيعات — مفيش إعلانات مظبوطة."</p>
+        </div>
+        <div class="script-block">
+          <span class="script-time">0:25 — 0:45 ● THE SOLUTION</span>
+          <p class="script-line">💬 "ده بالظبط اللي إحنا بنعمله في HBS Creator Partnership.<br>
+إحنا مش بنبيعلك منصة.<br>
+إحنا بنبني معاك الـ backend كامل:<br>الصفحة، الإعلان، وفريق بيبيع بدالك.<br><br>
+وبنبقى شركاء — مش بنبيع خدمة ونمشي."</p>
+        </div>
+        <div class="script-block">
+          <span class="script-time">0:45 — 0:55 ● CTA</span>
+          <p class="script-line">💬 "لو عندك خبرة وعندك جمهور — اللينك في البايو.<br>
+إحنا بندور عليك."</p>
+        </div>
+        <button class="copy-btn" onclick="copyText('reel2')">📋 كوبي السكريبت</button>
+      </div>
+    </div>
+
+    <!-- REEL 3: REJECTION -->
+    <div class="copy-card">
+      <div class="copy-header">
+        <div class="copy-meta">
+          <span class="copy-type-badge badge-reel">REEL SCRIPT</span>
+          <div>
+            <div class="copy-title-text">ريلز الرفض — "رفضنا 97% من المتقدمين"</div>
+            <div class="copy-platform">Instagram + TikTok · 30-45 ثانية · أسبوع 2</div>
+          </div>
+        </div>
+        <div class="copy-tags"><span class="copy-tag">Drama</span><span class="copy-tag">FOMO</span></div>
+      </div>
+      <div class="copy-body">
+        <div class="script-block">
+          <span class="script-time">0:00 — 0:03 ● HOOK</span>
+          <p class="script-line">💬 <strong>"رفضنا 97% من المتقدمين — وده السبب الحقيقي."</strong></p>
+        </div>
+        <div class="script-block">
+          <span class="script-time">0:03 — 0:25 ● THE WHY</span>
+          <p class="script-line">💬 "مش لأن الناس دي مش كفاءة.<br>
+مش لأن الجمهور بتاعهم صغير.<br><br>
+رفضناهم لأن المبادرة دي مش للجميع.<br>
+إحنا بنشتغل مع صناع محتوى عندهم:<br>
+<strong>١.</strong> خبرة حقيقية بتحل مشكلة حقيقية.<br>
+<strong>٢.</strong> جمهور بيثق فيهم — مش بس بيتابعهم.<br>
+<strong>٣.</strong> استعداد حقيقي للشراكة مش مجرد خدمة.<br><br>
+لو شايف نفسك في الوصف ده —"</p>
+        </div>
+        <div class="script-block">
+          <span class="script-time">0:25 — 0:35 ● CTA</span>
+          <p class="script-line">💬 "— اللينك في البايو. الأماكن محدودة جداً."</p>
+        </div>
+        <button class="copy-btn" onclick="copyText('reel3')">📋 كوبي السكريبت</button>
+      </div>
+    </div>
+
+    <!-- REEL 4: BEHIND SCENES -->
+    <div class="copy-card">
+      <div class="copy-header">
+        <div class="copy-meta">
+          <span class="copy-type-badge badge-reel">REEL SCRIPT</span>
+          <div>
+            <div class="copy-title-text">ريلز الكواليس — "ده اللي بنعمله لك"</div>
+            <div class="copy-platform">Instagram + TikTok · 45-60 ثانية · Phase 2</div>
+          </div>
+        </div>
+        <div class="copy-tags"><span class="copy-tag">Authority</span><span class="copy-tag">Behind Scenes</span></div>
+      </div>
+      <div class="copy-body">
+        <div class="script-block">
+          <span class="script-time">0:00 — 0:04 ● HOOK</span>
+          <p class="script-line">💬 <strong>"خليني أوريك بالظبط إيه اللي بنعمله لكل شريك في HBS."</strong></p>
+          <p class="script-action">📌 [ابدأ بـ screen recording أو b-roll من الشاشة]</p>
+        </div>
+        <div class="script-block">
+          <span class="script-time">0:04 — 0:40 ● THE PROCESS</span>
+          <p class="script-line">💬 "أول حاجة — بنبني اللاندينج بيج كاملة. ده لوحده بياخد أسبوعين مع فريق كامل.<br><br>
+تاني حاجة — Sales Funnel: إيميلز، واتساب، وفريق بياخد على كل Lead.<br><br>
+تالت حاجة — الإعلانات. مش بنرمي فلوس ونتمنى. بنعمل A/B testing لكل creative.<br><br>
+أيوه — ده كله على حساب HBS. إنت مش بتدفع قرش."</p>
+          <p class="script-action">📌 [كل نقطة: قطع سريع على الشاشة الفعلية]</p>
+        </div>
+        <div class="script-block">
+          <span class="script-time">0:40 — 0:55 ● CTA</span>
+          <p class="script-line">💬 "ده هو الفرق بين شراكة حقيقية وخدمة عادية.<br>
+لو عايز تعرف أكتر — اللينك في البايو."</p>
+        </div>
+        <button class="copy-btn" onclick="copyText('reel4')">📋 كوبي السكريبت</button>
+      </div>
+    </div>
+
+    <!-- REEL 5: PROOF -->
+    <div class="copy-card">
+      <div class="copy-header">
+        <div class="copy-meta">
+          <span class="copy-type-badge badge-reel">REEL SCRIPT</span>
+          <div>
+            <div class="copy-title-text">ريلز الإثبات — "الأرقام الحقيقية"</div>
+            <div class="copy-platform">Instagram + TikTok · 45 ثانية · Phase 3</div>
+          </div>
+        </div>
+        <div class="copy-tags"><span class="copy-tag">Proof</span><span class="copy-tag">Results</span></div>
+      </div>
+      <div class="copy-body">
+        <div class="script-block">
+          <span class="script-time">0:00 — 0:04 ● HOOK</span>
+          <p class="script-line">💬 <strong>"صانع محتوى عنده 12 ألف متابع — جاب 180 ألف جنيه في الأسبوع الأول."</strong></p>
+        </div>
+        <div class="script-block">
+          <span class="script-time">0:04 — 0:35 ● THE STORY</span>
+          <p class="script-line">💬 "مش جاب الفلوس دي لأن عنده جمهور كبير.<br>
+جابها لأن عنده نظام كامل وراه:<br><br>
+صفحة بيع محسوبة على كل كلمة فيها.<br>
+إعلانات وصلت للناس الصح في الوقت الصح.<br>
+وفريق مبيعات رد على كل استفسار في أقل من ساعة.<br><br>
+ده اللي HBS Creator Partnership بيعمله."</p>
+        </div>
+        <div class="script-block">
+          <span class="script-time">0:35 — 0:45 ● CTA</span>
+          <p class="script-line">💬 "الدورة القادمة بتفتح قريب — سجّل اهتمامك دلوقتي من اللينك في البايو."</p>
+        </div>
+        <button class="copy-btn" onclick="copyText('reel5')">📋 كوبي السكريبت</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- POSTS -->
+  <section class="section" id="posts">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(85,153,238,0.15)">📝</div>
+      <div>
+        <h2 class="section-title">بوستات طويلة — Long-form Posts</h2>
+        <p class="section-sub">لـ Instagram Caption + LinkedIn + Facebook</p>
+      </div>
+    </div>
+
+    <!-- POST 1 -->
+    <div class="copy-card">
+      <div class="copy-header">
+        <div class="copy-meta">
+          <span class="copy-type-badge badge-post">LONG POST</span>
+          <div>
+            <div class="copy-title-text">بوست الإطلاق الرسمي — الـ Drop</div>
+            <div class="copy-platform">Instagram Caption + Facebook · الساعة 9 صباحاً يوم الإطلاق</div>
+          </div>
+        </div>
+      </div>
+      <div class="copy-body">
+        <div class="copy-text">🔥 خبر لازم تسمعه قبل ما تكمل يومك.
+
+إحنا في HBS Group قررنا نعمل حاجة مش عملناها قبل كده.
+
+هنختار ٣ صناع محتوى بس.
+ونبني معاهم كورس كامل — منصة، إعلانات، وفريق مبيعات.
+كل ده على حسابنا إحنا.
+
+إنت بس بتعمل المحتوى.
+إحنا بنبيعه معاك.
+
+—
+
+ليه ٣ بس؟
+
+عشان ده مش scaling play.
+ده استثمار حقيقي في ناس حقيقيين.
+
+وعشان نجاح الـ ٣ الأوائل هو أقوى إعلان ممكن للدورات الجاية.
+
+—
+
+الشروط؟ ٤ بس:
+
+✅ عندك 5K متابع أو أكتر
+✅ عندك خبرة حقيقية بتحل مشكلة حقيقية
+✅ جمهورك بيثق فيك — مش بس بيتابعك
+✅ مستعد تلتزم بالعملية معانا
+
+مش فانتازيا — شراكة حقيقية بنقسم الأرباح فيها.
+
+—
+
+📌 باب التقديم مفتوح ٤٨ ساعة بس.
+
+اللينك في البايو 👆
+
+لو عارف حد يستحق — شيّر معاه. ده ممكن يغير مساره كله.
+
+#HBSCreatorPartnership #كورسات #صناعة_المحتوى #HBSGroup</div>
+        <button class="copy-btn" onclick="copySection('post1')">📋 كوبي البوست</button>
+        <div class="copy-notes">
+          <strong>⏰ التوقيت:</strong>
+          <p>انشر يوم السبت الساعة 9 صباحاً بالظبط — وبعديه على طول الريلز في نفس الوقت. البوست والريلز مع بعض بيضاعف الـ Reach.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- POST 2: PHILOSOPHY -->
+    <div class="copy-card">
+      <div class="copy-header">
+        <div class="copy-meta">
+          <span class="copy-type-badge badge-post">LONG POST</span>
+          <div>
+            <div class="copy-title-text">بوست الفلسفة — "ليه إحنا مختلفين؟"</div>
+            <div class="copy-platform">LinkedIn + Instagram · أسبوع 1</div>
+          </div>
+        </div>
+      </div>
+      <div class="copy-body">
+        <div class="copy-text">في الـ ٣ سنين اللي فاتوا — شفنا صناع محتوى رائعين بيفشلوا في الكورسات.
+
+مش لأنهم مش كفاءة.
+مش لأن المحتوى بتاعهم وحش.
+
+فشلوا لأن حد باعهم وهم إن المحتوى الكويس = مبيعات عالية.
+
+—
+
+الحقيقة؟
+
+المحتوى الكويس + zero sales infrastructure = zero revenue.
+
+إنت ممكن تكون أحسن مدرّس في مصر — ومش تجيب قرش لو مفيش:
+
+→ صفحة بيع بتتكلم بلغة العميل.
+→ إعلانات وصلت للناس المناسبة.
+→ فريق بيمسك الـ Lead ومش بيسيبوه يبرد.
+
+—
+
+ده اللي HBS Creator Partnership بناه.
+
+مش خدمة — نظام.
+مش بيع — شراكة.
+مش "امسك المنصة وربنا يفتح عليك" — استثمار مشترك في نجاحك.
+
+إحنا بنكسب لما إنت بتكسب.
+ومش ممكن نربح غير كده.
+
+—
+
+الدورة الأولى — ٣ أماكن فقط.
+
+📲 التفاصيل الكاملة في الـ Bio.
+
+إيه رأيك في النموذج ده؟ قولي في الكومنتات 👇</div>
+        <button class="copy-btn" onclick="copySection('post2')">📋 كوبي البوست</button>
+        <div class="copy-notes">
+          <strong>💡 ملاحظة:</strong>
+          <p>البوست ده للـ LinkedIn بياخد 800-1000 وود — وبتحوله لـ carousel على Instagram بنفس النقاط.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- POST 3: FOMO -->
+    <div class="copy-card">
+      <div class="copy-header">
+        <div class="copy-meta">
+          <span class="copy-type-badge badge-post">LONG POST</span>
+          <div>
+            <div class="copy-title-text">بوست الـ FOMO — "100 طلب في 6 ساعات"</div>
+            <div class="copy-platform">Instagram + Facebook · بعد 6 ساعات من الإطلاق</div>
+          </div>
+        </div>
+      </div>
+      <div class="copy-body">
+        <div class="copy-text">📊 تحديث مباشر — ٦ ساعات من الإطلاق.
+
+وصلنا ١٠٠ طلب تقديم.
+
+بنشكر كل واحد بعت — بس خلّي أقولك الحقيقة:
+
+٩٠٪ من الطلبات اللي بتيجي — هترفضها.
+
+مش لأن الناس مش كفاءة.
+لأن الـ ٣ أماكن دول لازم يكونوا صح ١٠٠٪.
+
+—
+
+اللي بنشوفه في الطلبات:
+
+✅ اللي بيعرف مشكلة جمهوره بالظبط
+✅ اللي عنده track record — ولو صغير
+✅ اللي بيتكلم عن النتيجة مش بس المحتوى
+
+❌ اللي بيتكلم عن نفسه بس
+❌ اللي فاكر إن عدد المتابعين كل حاجة
+❌ اللي مش واضحله هيعلّم إيه بالظبط
+
+—
+
+⏰ ٤٢ ساعة باقية.
+
+لو لسه متقدمتيش — اللينك في البايو.
+لو قدمت — هنتواصل معاك قريب.
+
+#HBSCreatorPartnership</div>
+        <button class="copy-btn" onclick="copySection('post3')">📋 كوبي البوست</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- STORIES -->
+  <section class="section" id="stories">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(201,168,76,0.1)">📖</div>
+      <div>
+        <h2 class="section-title">سكريبتات الستوريز</h2>
+        <p class="section-sub">تسلسل ستوريز لكل مرحلة — كل 2 ساعة في أسبوع الإطلاق</p>
+      </div>
+    </div>
+
+    <div class="two-col">
+
+      <div class="copy-card" style="margin-bottom:0">
+        <div class="copy-header">
+          <div class="copy-meta">
+            <span class="copy-type-badge badge-story">STORY</span>
+            <div>
+              <div class="copy-title-text">تحديث الأرقام الحية</div>
+              <div class="copy-platform">كل 6 ساعات · يوم الإطلاق</div>
+            </div>
+          </div>
+        </div>
+        <div class="copy-body">
+          <div class="copy-text" style="font-size:14px">🔴 LIVE
+
+[رقم كبير جداً في الوسط]
+XXX طلب
+
+⏰ باب بيقفل بعد كده بـ [X] ساعة
+
+—
+
+اتقدم دلوقتي 👆
+[رابط في الستوري]</div>
+          <button class="copy-btn" onclick="copySection('story1')">📋 كوبي</button>
+          <div class="copy-notes">
+            <strong>💡</strong>
+            <p>غيّر الرقم كل 6 ساعات. حط Countdown Sticker فوق النص.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="copy-card" style="margin-bottom:0">
+        <div class="copy-header">
+          <div class="copy-meta">
+            <span class="copy-type-badge badge-story">STORY POLL</span>
+            <div>
+              <div class="copy-title-text">استطلاع رأي — Engagement</div>
+              <div class="copy-platform">اليوم التاني · أسبوع 1</div>
+            </div>
+          </div>
+        </div>
+        <div class="copy-body">
+          <div class="copy-text" style="font-size:14px">إيه أكبر حاجة بتمنعك من إطلاق كورسك؟
+
+[ 🤔 مش عارف من فين ابدأ ]
+
+[ 💸 خايف ما يتباعش ]
+
+—
+
+علّق 👇 وهقولك الحل</div>
+          <button class="copy-btn" onclick="copySection('story2')">📋 كوبي</button>
+          <div class="copy-notes">
+            <strong>💡</strong>
+            <p>رد على كل تعليق برسالة صوتية قصيرة — ده يفرق جداً في الـ Trust.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="height:16px"></div>
+
+    <div class="two-col">
+      <div class="copy-card" style="margin-bottom:0">
+        <div class="copy-header">
+          <div class="copy-meta">
+            <span class="copy-type-badge badge-story">STORY</span>
+            <div>
+              <div class="copy-title-text">إغلاق الباب — آخر 6 ساعات</div>
+              <div class="copy-platform">آخر ساعات قبل الإغلاق</div>
+            </div>
+          </div>
+        </div>
+        <div class="copy-body">
+          <div class="copy-text" style="font-size:14px">⚠️ آخر تنبيه
+
+الباب بيقفل في:
+[Countdown Sticker]
+
+بعد كده — مش هيتفتح تاني.
+
+الدورة الجاية؟
+مش عارفين إمتى.
+
+اتقدم دلوقتي أو استنى كتير 👆</div>
+          <button class="copy-btn" onclick="copySection('story3')">📋 كوبي</button>
+        </div>
+      </div>
+
+      <div class="copy-card" style="margin-bottom:0">
+        <div class="copy-header">
+          <div class="copy-meta">
+            <span class="copy-type-badge badge-story">Q&A STORY</span>
+            <div>
+              <div class="copy-title-text">Q&A — اسأل اللي في بالك</div>
+              <div class="copy-platform">اليوم الأول — بعد الإطلاق</div>
+            </div>
+          </div>
+        </div>
+        <div class="copy-body">
+          <div class="copy-text" style="font-size:14px">عندك أسئلة؟
+اسأل دلوقتي 👇
+
+[Question Box Sticker]
+
+—
+
+هرد على كل سؤال
+بفيديو شخصي
+
+مش copy/paste 🎙️</div>
+          <button class="copy-btn" onclick="copySection('story4')">📋 كوبي</button>
+          <div class="copy-notes">
+            <strong>💡</strong>
+            <p>الرد بفيديو شخصي على كل سؤال = أقوى أداة trust building.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- DMs -->
+  <section class="section" id="dms">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(85,196,137,0.1)">💬</div>
+      <div>
+        <h2 class="section-title">سكريبتات الـ DMs الكاملة</h2>
+        <p class="section-sub">رسايل personalized لكل موقف — مش copy/paste عشوائي</p>
+      </div>
+    </div>
+
+    <!-- DM 1 -->
+    <div class="copy-card">
+      <div class="copy-header">
+        <div class="copy-meta">
+          <span class="copy-type-badge badge-dm">DM · IG</span>
+          <div>
+            <div class="copy-title-text">الرسالة الأولى — Cold Outreach دافئ</div>
+            <div class="copy-platform">Instagram · 30-50 رسالة يومي · الصبح 9-11</div>
+          </div>
+        </div>
+      </div>
+      <div class="copy-body">
+        <div class="copy-text">السلام عليكم [الاسم] 👋
+
+شفت محتواك في [المجال] وعجبني جداً — خصوصاً [ريلز/بوست محدد].
+
+حسيت إن عندك خبرة حقيقية وجمهور بيثق فيك — وده مش بيبقى في كل صانع محتوى.
+
+بشتغل مع HBS Group وإحنا دلوقتي بنبني شراكة مع ٣ صناع محتوى فقط — بنبني معاهم منصة كورسات كاملة: المنصة، الإعلانات، وفريق المبيعات — كل ده على حسابنا.
+
+مش خدمة — شراكة حقيقية بنقسم فيها الأرباح.
+
+لو الموضوع ده بيثير اهتمامك، ابعتلي رد وأكون سعيد أوضّح أكتر 🙂</div>
+        <button class="copy-btn" onclick="copySection('dm1')">📋 كوبي</button>
+        <div class="copy-notes">
+          <strong>📌 مهم جداً:</strong>
+          <p>• [الاسم] الاسم الأول بس — مش الكنية<br>
+          • [المجال] مجاله: تسويق، لياقة، تعليم... إلخ<br>
+          • [ريلز/بوست محدد] سمّي محتوى حقيقي شفته — مش "بوست قبل كده"<br>
+          • متبعتش لأكتر من 50 شخص يومياً — Instagram بيحظر الأكاونتات</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- DM 2: FOLLOW UP -->
+    <div class="copy-card">
+      <div class="copy-header">
+        <div class="copy-meta">
+          <span class="copy-type-badge badge-dm">DM FOLLOW-UP</span>
+          <div>
+            <div class="copy-title-text">Follow-up بعد 48 ساعة</div>
+            <div class="copy-platform">Instagram · مرة واحدة بس — بعدها خلاص</div>
+          </div>
+        </div>
+      </div>
+      <div class="copy-body">
+        <div class="copy-text">[الاسم]، بعتلك رسالة عن برنامج الشراكة قبل كده.
+
+عارف إنك مشغول — وده طبيعي جداً.
+
+بس حسيت إن الموضوع ممكن يكون مناسبك قوي، فكنت عايز أتأكد وصلتلك الرسالة.
+
+لو اتاحت لك دقيقتين — يسعدني أشرح الفكرة بسرعة سواء بنص أو صوت 🎙️
+
+لو مش مناسب الوقت ده، ماعليش تماماً 🙏</div>
+        <button class="copy-btn" onclick="copySection('dm2')">📋 كوبي</button>
+      </div>
+    </div>
+
+    <!-- DM RESPONSES -->
+    <div class="copy-card">
+      <div class="copy-header">
+        <div class="copy-meta">
+          <span class="copy-type-badge badge-dm">DM RESPONSES</span>
+          <div>
+            <div class="copy-title-text">ردود على السيناريوهات المختلفة</div>
+            <div class="copy-platform">لكل حالة رد جاهز</div>
+          </div>
+        </div>
+      </div>
+      <div class="copy-body">
+
+        <p style="font-size:12px;color:var(--gold);font-weight:700;margin-bottom:10px;letter-spacing:1px">🔹 لو قال "مش مهتم"</p>
+        <div class="copy-text" style="margin-bottom:16px;font-size:14px">تمام جداً وشكراً على ردك 🙏
+
+لو عندك حد في بالك ممكن يستفيد من البرنامج — يسعدني لو شاركته معاه.
+
+وده الرابط لو حب يعرف تفاصيل أكتر:
+[رابط اللاندينج بيج]</div>
+
+        <p style="font-size:12px;color:var(--gold);font-weight:700;margin-bottom:10px;letter-spacing:1px">🔹 لو قال "أخبرني أكتر"</p>
+        <div class="copy-text" style="margin-bottom:16px;font-size:14px">تمام 🙌
+
+بالاختصار: إحنا في HBS بنبني معاك منصة كورسات كاملة — من الصفر — ومش بتدفع قرش.
+
+كل اللي بتعمله إنت: المحتوى التعليمي.
+إحنا بنبني كل التاني: المنصة، الإعلانات، فريق المبيعات.
+
+الأرباح بنقسمها — إحنا بناخد [%] وإنت بتاخد [%].
+
+لو عايز نتكلم بتفصيل أكتر — تعالى نعمل call ١٥ دقيقة؟
+[رابط الكاليندلي]</div>
+
+        <p style="font-size:12px;color:var(--gold);font-weight:700;margin-bottom:10px;letter-spacing:1px">🔹 لو قال "مش عندي وقت دلوقتي"</p>
+        <div class="copy-text" style="font-size:14px">بلاش ضغط خالص 😊
+
+بعتلك اللينك ده — فيه كل التفاصيل بالراحة:
+[رابط اللاندينج]
+
+لو حسيت إن مناسب ليك في أي وقت — الباب مفتوح.
+
+وأي سؤال أنا هنا 🙂</div>
+        <button class="copy-btn" onclick="copySection('dm3')">📋 كوبي الردود</button>
+      </div>
+    </div>
+
+    <!-- DM LINKEDIN -->
+    <div class="copy-card">
+      <div class="copy-header">
+        <div class="copy-meta">
+          <span class="copy-type-badge badge-dm">DM · LINKEDIN</span>
+          <div>
+            <div class="copy-title-text">رسالة LinkedIn — للجمهور الاحترافي</div>
+            <div class="copy-platform">LinkedIn · 20-30 رسالة يومي</div>
+          </div>
+        </div>
+      </div>
+      <div class="copy-body">
+        <div class="copy-text">مرحباً [الاسم]،
+
+اطلعت على محتواك في مجال [المجال] ووجدت أن لديك خبرة حقيقية وجمهوراً يثق في آرائك — وهذا يُميّزك بوضوح.
+
+أعمل مع HBS Group على برنامج شراكة حصري مع عدد محدود من خبراء المحتوى — حيث نتحمل نحن التكاليف الكاملة:
+
+✓ بناء منصة التعليم الرقمي
+✓ إدارة الإعلانات المدفوعة
+✓ فريق المبيعات والمتابعة
+
+مقابل حصة مشتركة من الأرباح فقط.
+
+المبدأ بسيط: نحن نكسب فقط حين تكسب أنت.
+
+هل هذا يثير اهتمامك للتعرف على التفاصيل؟</div>
+        <button class="copy-btn" onclick="copySection('dm4')">📋 كوبي</button>
+        <div class="copy-notes">
+          <strong>💡 LinkedIn vs Instagram:</strong>
+          <p>LinkedIn = فصحى محترمة + أطول قليلاً. Instagram = مصري دافئ + أقصر. نفس الفكرة — أسلوب مختلف.</p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ADS -->
+  <section class="section" id="ads">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(224,154,68,0.1)">🎯</div>
+      <div>
+        <h2 class="section-title">الإعلانات المدفوعة — Ad Copy</h2>
+        <p class="section-sub">كوبي الـ 3 حملات: Awareness → Consideration → Conversion</p>
+      </div>
+    </div>
+
+    <!-- AD 1: AWARENESS -->
+    <div class="copy-card">
+      <div class="copy-header">
+        <div class="copy-meta">
+          <span class="copy-type-badge badge-ad">AD · AWARENESS</span>
+          <div>
+            <div class="copy-title-text">إعلان Awareness — الحملة الأولى</div>
+            <div class="copy-platform">Meta Reels + TikTok · أسبوع 1-2 · $30-50 / يوم</div>
+          </div>
+        </div>
+        <div class="copy-tags"><span class="copy-tag">Video Views</span><span class="copy-tag">100K+ Reach</span></div>
+      </div>
+      <div class="copy-body">
+        <p style="font-size:12px;color:var(--muted);margin-bottom:10px;font-weight:700">PRIMARY TEXT (ظاهر في الـ Feed)</p>
+        <div class="copy-text">ابني كورسك من غير ما تدفع قرش واحد.
+
+HBS Creator Partnership بتختار ٣ صناع محتوى بس — وبتبني معاهم منصة كاملة على حسابها.
+
+الأماكن محدودة. الباب مش هيفضل مفتوح.
+
+↓ اعرف أكتر</div>
+
+        <p style="font-size:12px;color:var(--muted);margin-bottom:10px;font-weight:700;margin-top:16px">HEADLINE (للـ Feed)</p>
+        <div class="copy-text" style="font-size:14px">HBS بتموّل كورسك — مجاناً تماماً</div>
+
+        <p style="font-size:12px;color:var(--muted);margin-bottom:10px;font-weight:700;margin-top:16px">DESCRIPTION</p>
+        <div class="copy-text" style="font-size:14px">شراكة حقيقية — مش خدمة. بنكسب لما إنت بتكسب.</div>
+        <button class="copy-btn" onclick="copySection('ad1')">📋 كوبي الإعلان</button>
+        <div class="copy-notes">
+          <strong>🎯 Targeting:</strong>
+          <p>صناع محتوى، مدربين، معلمين | مصر + السعودية + الإمارات | 22-45 سنة | Interests: Online courses, Content creation, Coaching</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- AD 2: CONSIDERATION -->
+    <div class="copy-card">
+      <div class="copy-header">
+        <div class="copy-meta">
+          <span class="copy-type-badge badge-ad">AD · CONSIDERATION</span>
+          <div>
+            <div class="copy-title-text">إعلان Consideration — الحملة التانية</div>
+            <div class="copy-platform">Meta + YouTube Pre-roll · أسبوع 2-3 · $20-35 / يوم</div>
+          </div>
+        </div>
+        <div class="copy-tags"><span class="copy-tag">Retarget</span><span class="copy-tag">Warm Audience</span></div>
+      </div>
+      <div class="copy-body">
+        <p style="font-size:12px;color:var(--muted);margin-bottom:10px;font-weight:700">PRIMARY TEXT</p>
+        <div class="copy-text">٩٠٪ من الكورسات بتفشل قبل ما تبدأ.
+
+مش بسبب المحتوى الوحش.
+بسبب غياب نظام المبيعات الكامل.
+
+HBS Creator Partnership بيحل المشكلة دي بالظبط:
+✓ منصة كاملة
+✓ إعلانات محترفة
+✓ فريق مبيعات
+
+وده كله على حسابنا — مش حسابك.
+
+عايز تعرف أكتر؟ 👇</div>
+
+        <p style="font-size:12px;color:var(--muted);margin-bottom:10px;font-weight:700;margin-top:16px">HEADLINE</p>
+        <div class="copy-text" style="font-size:14px">ليه ٩٠٪ من الكورسات بتجيب صفر مبيعات؟</div>
+        <button class="copy-btn" onclick="copySection('ad2')">📋 كوبي الإعلان</button>
+        <div class="copy-notes">
+          <strong>🎯 Targeting:</strong>
+          <p>Retarget من تفاعل مع الحملة 1 + Lookalike 1% من engagement | اتجنب Broad Audience في الحملة دي</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- AD 3: CONVERSION -->
+    <div class="copy-card">
+      <div class="copy-header">
+        <div class="copy-meta">
+          <span class="copy-type-badge badge-ad">AD · CONVERSION</span>
+          <div>
+            <div class="copy-title-text">إعلان Conversion — الحملة التالتة</div>
+            <div class="copy-platform">Meta · أسبوع 3-4 · $40-60 / يوم</div>
+          </div>
+        </div>
+        <div class="copy-tags"><span class="copy-tag">Lead Gen</span><span class="copy-tag">CPL &lt; $5</span></div>
+      </div>
+      <div class="copy-body">
+        <p style="font-size:12px;color:var(--muted);margin-bottom:10px;font-weight:700">PRIMARY TEXT</p>
+        <div class="copy-text">⚠️ تحديث مهم جداً.
+
+وصلنا [XXX] طلب تقديم.
+الأماكن المتبقية: ٣ بس.
+
+لو اتقدمت — شكراً، هنتواصل معاك قريب.
+لو لسه متقدمتيش — ده آخر إعلان هتشوفه قبل ما الباب يقفل.
+
+📌 التقديم مجاني ١٠٠٪.
+📌 مش هنطلب منك فلوس.
+📌 الشراكة بتبدأ من الصفر.
+
+الوقت بيجري 👇</div>
+
+        <p style="font-size:12px;color:var(--muted);margin-bottom:10px;font-weight:700;margin-top:16px">HEADLINE</p>
+        <div class="copy-text" style="font-size:14px">قدّم دلوقتي — ٣ أماكن بس | الباب بيقفل خلال ساعات</div>
+        <button class="copy-btn" onclick="copySection('ad3')">📋 كوبي الإعلان</button>
+        <div class="copy-notes">
+          <strong>🎯 Targeting:</strong>
+          <p>Retarget زوار اللاندينج بيج (بدون تقديم) + من شاف 75%+ من فيديو الـ Awareness + Custom Audience من إيميلات المهتمين</p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- CAPTIONS -->
+  <section class="section" id="captions">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(160,120,224,0.1)">✍️</div>
+      <div>
+        <h2 class="section-title">كابشنز جاهزة — Quick Posts</h2>
+        <p class="section-sub">كابشنز قصيرة للاستخدام السريع في أي وقت</p>
+      </div>
+    </div>
+
+    <div class="two-col">
+
+      <div class="copy-card" style="margin-bottom:0">
+        <div class="copy-header">
+          <div class="copy-meta">
+            <span class="copy-type-badge badge-caption">CAPTION</span>
+            <div><div class="copy-title-text">كابشن الـ FOMO</div></div>
+          </div>
+        </div>
+        <div class="copy-body">
+          <div class="copy-text" style="font-size:14px">الفرصة مش بتجي مرتين.
+
+إحنا بنوّل كورسك — وبنبيعه معاك.
+إنت بس بتعمل المحتوى.
+
+٣ أماكن. ٤٨ ساعة.
+
+اللينك في البايو 👆</div>
+          <button class="copy-btn" onclick="copySection('cap1')">📋 كوبي</button>
+        </div>
+      </div>
+
+      <div class="copy-card" style="margin-bottom:0">
+        <div class="copy-header">
+          <div class="copy-meta">
+            <span class="copy-type-badge badge-caption">CAPTION</span>
+            <div><div class="copy-title-text">كابشن الرفض</div></div>
+          </div>
+        </div>
+        <div class="copy-body">
+          <div class="copy-text" style="font-size:14px">رفضنا ٩٧٪ من المتقدمين.
+
+مش لأنهم مش كفاءة.
+لأن الـ ٣ أماكن لازم تكون صح ١٠٠٪.
+
+لو شايف نفسك في الصورة — اللينك في البايو.</div>
+          <button class="copy-btn" onclick="copySection('cap2')">📋 كوبي</button>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="height:16px"></div>
+
+    <div class="two-col">
+      <div class="copy-card" style="margin-bottom:0">
+        <div class="copy-header">
+          <div class="copy-meta">
+            <span class="copy-type-badge badge-caption">CAPTION</span>
+            <div><div class="copy-title-text">كابشن الأرقام</div></div>
+          </div>
+        </div>
+        <div class="copy-body">
+          <div class="copy-text" style="font-size:14px">١٢ ألف متابع.
+١٨٠ ألف جنيه.
+
+الفرق مش في الأرقام — في النظام اللي وراهم.
+
+#HBSCreatorPartnership</div>
+          <button class="copy-btn" onclick="copySection('cap3')">📋 كوبي</button>
+        </div>
+      </div>
+
+      <div class="copy-card" style="margin-bottom:0">
+        <div class="copy-header">
+          <div class="copy-meta">
+            <span class="copy-type-badge badge-caption">CAPTION</span>
+            <div><div class="copy-title-text">كابشن الفلسفة</div></div>
+          </div>
+        </div>
+        <div class="copy-body">
+          <div class="copy-text" style="font-size:14px">بنكسب لما إنت بتكسب.
+مش بنبيع خدمة — بنبني شراكة.
+
+ده الفرق الجوهري.
+#HBS #شراكة_حقيقية</div>
+          <button class="copy-btn" onclick="copySection('cap4')">📋 كوبي</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="height:16px"></div>
+
+    <div class="copy-card">
+      <div class="copy-header">
+        <div class="copy-meta">
+          <span class="copy-type-badge badge-caption">CAPTION · FINAL 3</span>
+          <div><div class="copy-title-text">كابشن إعلان الـ Final 3</div><div class="copy-platform">الأقوى في المبادرة كلها</div></div>
+        </div>
+      </div>
+      <div class="copy-body">
+        <div class="copy-text">🏆 تم الاختيار.
+
+من [XXX] طلب تقديم — اختارنا ٣ فقط.
+
+[اسم الشريك 1] — [مجاله]
+[اسم الشريك 2] — [مجاله]
+[اسم الشريك 3] — [مجاله]
+
+—
+
+الرحلة بدأت.
+
+هتابعوا معانا كل خطوة من بناء الكورس لأول مبيعة. وده وعد.
+
+للناس اللي تقدمت ومتاختارتش — ما عليش. الدورة الجاية بتفتح قريب.
+
+سجّل اهتمامك من اللينك في البايو وهنبعتلك أول ما يفتح الباب.
+
+#HBSCreatorPartnership #Final3 #HBSGroup</div>
+        <button class="copy-btn" onclick="copySection('cap5')">📋 كوبي الكابشن</button>
+        <div class="copy-notes">
+          <strong>🔥 ملاحظة مهمة:</strong>
+          <p>البوست ده هو أقوى viral moment في المبادرة — امعله Boosted Post (ولو بـ $20 بس) على كل المتفاعلين السابقين. هيجيب موجة Engagement ضخمة.</p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+</div>
+
+<footer style="position:relative;z-index:1;text-align:center;padding:40px 24px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;">
+  <p>HBS Group · <a href="https://hbs-group.xyz" target="_blank" style="color:var(--gold);text-decoration:none">hbs-group.xyz</a> · <a href="index.html" style="color:var(--gold);text-decoration:none">← رجوع للرئيسية</a></p>
+</footer>
+
+<script>
+function copyText(id) {
+  const el = document.getElementById(id);
+  if (el) navigator.clipboard.writeText(el.innerText);
+}
+function copySection(id) {
+  // Find nearest copy-text element in same card
+  const btn = event.target;
+  const card = btn.closest('.copy-body');
+  if (card) {
+    const texts = card.querySelectorAll('.copy-text');
+    const allText = Array.from(texts).map(t => t.innerText.trim()).join('\n\n---\n\n');
+    navigator.clipboard.writeText(allText).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = '✅ تم الكوبي!';
+      setTimeout(() => btn.textContent = orig, 2000);
+    });
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خطة المحتوى الكاملة — HBS Creator Partnership</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #06060f;
+    --bg2: #0c0c1e;
+    --bg3: #111128;
+    --gold: #C9A84C;
+    --gold2: #E8C96A;
+    --gold3: rgba(201,168,76,0.1);
+    --text: #f0f0f8;
+    --muted: #7878a0;
+    --border: rgba(201,168,76,0.18);
+    --red: #e05555;
+    --green: #55c489;
+    --blue: #5599ee;
+    --purple: #a078e0;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Tajawal', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 10% 10%, rgba(201,168,76,0.05) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 90% 90%, rgba(80,80,200,0.04) 0%, transparent 60%);
+    pointer-events: none; z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    padding: 16px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(6,6,15,0.9);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-back { color: var(--gold); text-decoration: none; font-size: 14px; font-weight: 700; display:flex; align-items:center; gap:8px; }
+  .nav-title { font-size: 13px; color: var(--muted); }
+  .nav-badge { background: var(--gold3); border: 1px solid var(--border); color: var(--gold); padding: 5px 14px; border-radius: 100px; font-size: 11px; font-weight: 700; }
+
+  /* HEADER */
+  .page-header {
+    position: relative; z-index: 1;
+    text-align: center;
+    padding: 80px 24px 60px;
+    border-bottom: 1px solid var(--border);
+  }
+  .page-eyebrow {
+    display: inline-block;
+    font-size: 11px; color: var(--gold); letter-spacing: 3px;
+    text-transform: uppercase; margin-bottom: 20px; font-weight: 700;
+  }
+  .page-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(32px, 5vw, 64px);
+    font-weight: 700; line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .page-title span { color: var(--gold); }
+  .page-sub { font-size: 16px; color: var(--muted); max-width: 600px; margin: 0 auto; }
+
+  /* TOC */
+  .toc {
+    position: relative; z-index: 1;
+    max-width: 900px; margin: 48px auto;
+    padding: 0 24px;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+  }
+  .toc-item {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px 20px;
+    text-decoration: none; color: var(--text);
+    font-size: 14px; font-weight: 700;
+    transition: all 0.2s;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .toc-item:hover { background: var(--gold3); border-color: var(--gold); }
+  .toc-item span { font-size: 18px; }
+
+  /* CONTENT */
+  .content { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; padding: 0 24px 100px; }
+
+  /* SECTION */
+  .section { margin-bottom: 80px; }
+  .section-header {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 36px; padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    width: 48px; height: 48px;
+    background: var(--gold);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cinzel', serif;
+    font-size: 18px; font-weight: 700; color: #000;
+    flex-shrink: 0;
+  }
+  .section-title { font-size: 28px; font-weight: 900; }
+  .section-sub { font-size: 14px; color: var(--muted); margin-top: 4px; }
+
+  /* PILLAR CARDS */
+  .pillars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .pillar {
+    border-radius: 16px; padding: 28px;
+    border: 1px solid transparent;
+    position: relative; overflow: hidden;
+  }
+  .pillar-pain { background: linear-gradient(135deg, rgba(224,85,85,0.1), var(--bg2)); border-color: rgba(224,85,85,0.2); }
+  .pillar-authority { background: linear-gradient(135deg, rgba(201,168,76,0.1), var(--bg2)); border-color: var(--border); }
+  .pillar-proof { background: linear-gradient(135deg, rgba(85,196,137,0.1), var(--bg2)); border-color: rgba(85,196,137,0.2); }
+  .pillar-drama { background: linear-gradient(135deg, rgba(160,120,224,0.1), var(--bg2)); border-color: rgba(160,120,224,0.2); }
+  .pillar-icon { font-size: 32px; margin-bottom: 14px; display: block; }
+  .pillar-name { font-size: 18px; font-weight: 900; margin-bottom: 8px; }
+  .pillar-percent { font-family: 'Cinzel', serif; font-size: 32px; font-weight: 700; margin-bottom: 12px; opacity: 0.8; }
+  .pillar-pain .pillar-percent { color: var(--red); }
+  .pillar-authority .pillar-percent { color: var(--gold); }
+  .pillar-proof .pillar-percent { color: var(--green); }
+  .pillar-drama .pillar-percent { color: var(--purple); }
+  .pillar-goal { font-size: 12px; color: var(--muted); margin-bottom: 16px; }
+  .pillar-topics { list-style: none; }
+  .pillar-topics li { font-size: 13px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.05); color: var(--text); }
+  .pillar-topics li::before { content: '← '; color: var(--gold); }
+
+  /* WEEKLY PLAN */
+  .week-grid { display: flex; flex-direction: column; gap: 20px; }
+  .week-card {
+    background: var(--bg2); border: 1px solid var(--border); border-radius: 16px;
+    overflow: hidden;
+  }
+  .week-header {
+    background: var(--bg3); padding: 18px 24px;
+    display: flex; align-items: center; gap: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .week-label {
+    font-family: 'Cinzel', serif;
+    font-size: 12px; font-weight: 700;
+    color: var(--gold); letter-spacing: 2px;
+  }
+  .week-theme {
+    font-size: 18px; font-weight: 900;
+  }
+  .week-phase {
+    margin-right: auto;
+    background: var(--gold3); border: 1px solid var(--border);
+    color: var(--gold); padding: 4px 12px;
+    border-radius: 100px; font-size: 11px; font-weight: 700;
+  }
+  .week-body { padding: 24px; }
+  .days-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+  .day-item {
+    background: var(--bg); border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 10px; padding: 14px;
+  }
+  .day-name { font-size: 11px; color: var(--gold); font-weight: 700; margin-bottom: 6px; letter-spacing: 1px; }
+  .day-type { font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+  .day-topic { font-size: 12px; color: var(--muted); }
+  .day-platform { font-size: 10px; margin-top: 6px; }
+  .platform-ig { color: #e1306c; }
+  .platform-tt { color: #69c9d0; }
+  .platform-li { color: #0077b5; }
+
+  /* FORMAT TABLE */
+  .format-table { width: 100%; border-collapse: collapse; }
+  .format-table th, .format-table td { padding: 14px 18px; text-align: right; border-bottom: 1px solid var(--border); font-size: 14px; }
+  .format-table th { background: var(--bg3); color: var(--gold); font-size: 12px; font-weight: 700; letter-spacing: 1px; }
+  .format-table tr:hover td { background: var(--bg3); }
+  .format-table td:first-child { font-weight: 700; }
+
+  /* HOOKS */
+  .hooks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .hook-card {
+    background: var(--bg2); border: 1px solid var(--border); border-radius: 14px;
+    padding: 24px; position: relative;
+  }
+  .hook-type { font-size: 11px; color: var(--gold); font-weight: 700; letter-spacing: 2px; margin-bottom: 12px; display: block; }
+  .hook-text {
+    font-size: 17px; font-weight: 900;
+    line-height: 1.4; margin-bottom: 12px;
+    border-right: 3px solid var(--gold);
+    padding-right: 14px;
+  }
+  .hook-why { font-size: 12px; color: var(--muted); }
+
+  /* PHASE TIMELINE */
+  .phases { display: flex; flex-direction: column; gap: 0; }
+  .phase-item {
+    display: flex; gap: 0;
+    position: relative;
+  }
+  .phase-line {
+    display: flex; flex-direction: column; align-items: center;
+    padding-left: 24px; padding-right: 0;
+  }
+  .phase-dot {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 3px solid var(--bg);
+    flex-shrink: 0; z-index: 1;
+    margin-top: 6px;
+  }
+  .phase-connector {
+    width: 2px; flex: 1;
+    background: var(--border);
+    min-height: 40px;
+  }
+  .phase-content {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 14px; padding: 24px;
+    margin-bottom: 20px; flex: 1;
+    margin-right: 16px;
+  }
+  .phase-period { font-size: 11px; color: var(--gold); font-weight: 700; letter-spacing: 2px; margin-bottom: 8px; }
+  .phase-name { font-size: 20px; font-weight: 900; margin-bottom: 12px; }
+  .phase-tasks { list-style: none; }
+  .phase-tasks li { font-size: 14px; color: var(--muted); padding: 5px 0; }
+  .phase-tasks li::before { content: '✓ '; color: var(--green); }
+  .phase-kpis { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .kpi-badge { background: var(--bg3); border: 1px solid var(--border); padding: 4px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; color: var(--gold); }
+
+  /* CONTENT TYPES */
+  .types-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .type-card {
+    background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 24px;
+  }
+  .type-icon { font-size: 28px; margin-bottom: 12px; display: block; }
+  .type-name { font-size: 16px; font-weight: 900; margin-bottom: 8px; }
+  .type-format { font-size: 12px; color: var(--gold); font-weight: 700; margin-bottom: 8px; }
+  .type-desc { font-size: 13px; color: var(--muted); }
+
+  /* INFO BOX */
+  .info-box {
+    background: var(--gold3); border: 1px solid var(--border);
+    border-radius: 14px; padding: 24px;
+    margin-top: 24px;
+  }
+  .info-box strong { color: var(--gold); }
+
+  /* RESPONSIVE */
+  @media(max-width:768px) {
+    nav { padding: 14px 20px; }
+    .page-header { padding: 60px 20px 40px; }
+    .days-grid { grid-template-columns: repeat(2,1fr); }
+    .phase-line { display: none; }
+    .phase-content { margin-right: 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-back">← الرئيسية</a>
+  <span class="nav-title">خطة المحتوى الكاملة</span>
+  <span class="nav-badge">01 — Content Strategy</span>
+</nav>
+
+<header class="page-header">
+  <p class="page-eyebrow">01 — CONTENT STRATEGY</p>
+  <h1 class="page-title">خطة المحتوى <span>الكاملة</span></h1>
+  <p class="page-sub">هيكل المحتوى الشامل لـ HBS Creator Partnership — من الأعمدة الأساسية لكل قطعة محتوى، أسبوع بأسبوع.</p>
+</header>
+
+<div class="toc">
+  <div class="toc-grid">
+    <a href="#pillars" class="toc-item"><span>🏛️</span> أعمدة المحتوى</a>
+    <a href="#formats" class="toc-item"><span>📱</span> صيغ المحتوى</a>
+    <a href="#hooks" class="toc-item"><span>🔥</span> بنك الـ Hooks</a>
+    <a href="#weekly" class="toc-item"><span>📅</span> الخطة الأسبوعية</a>
+    <a href="#phases" class="toc-item"><span>🚀</span> مراحل التنفيذ</a>
+    <a href="#kpis" class="toc-item"><span>📊</span> مقاييس النجاح</a>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- PILLARS -->
+  <section class="section" id="pillars">
+    <div class="section-header">
+      <div class="section-num">01</div>
+      <div>
+        <h2 class="section-title">أعمدة المحتوى الأربعة</h2>
+        <p class="section-sub">كل بوست، ريلز، ستوري لازم ينتمي لواحد من الأعمدة دول</p>
+      </div>
+    </div>
+
+    <div class="pillars-grid">
+      <div class="pillar pillar-pain">
+        <span class="pillar-icon">😤</span>
+        <h3 class="pillar-name">محتوى الألم</h3>
+        <div class="pillar-percent">30%</div>
+        <p class="pillar-goal">الهدف: يعرّف صانع المحتوى بالمشكلة</p>
+        <ul class="pillar-topics">
+          <li>ليه معظم الكورسات بتجيب صفر مبيعات</li>
+          <li>الحقيقة اللي محدش بيقولهالك عن الكورسات</li>
+          <li>غلطات قتلت 9 من كل 10 كورسات</li>
+          <li>ليه الجمهور الكبير مش ضمان النجاح</li>
+          <li>المشكلة مش في المحتوى — في المبيعات</li>
+          <li>الوقت اللي بتضيعه من غير ما تكسب</li>
+          <li>صانع محتوى بـ 80K متابع وما بيجبش مليم</li>
+        </ul>
+      </div>
+
+      <div class="pillar pillar-authority">
+        <span class="pillar-icon">💡</span>
+        <h3 class="pillar-name">محتوى السلطة</h3>
+        <div class="pillar-percent">25%</div>
+        <p class="pillar-goal">الهدف: يثبت إن HBS عندها الحل</p>
+        <ul class="pillar-topics">
+          <li>الـ backend بتاع الكورس اللي بيجيب مليون</li>
+          <li>إزاي بنبني Sales Funnel يبيع وانت نايم</li>
+          <li>الفرق بين LMS بتاخد فلوس وLMS بتجيب فلوس</li>
+          <li>إزاي إعلان بـ $5 اليوم يجيب $500</li>
+          <li>سر نموذج الشراكة الحقيقية مش الخدمة</li>
+          <li>الـ Media Buying اللي بيحدد نجاح أي كورس</li>
+          <li>ليه فريق مبيعات أهم من أي إعلان</li>
+        </ul>
+      </div>
+
+      <div class="pillar pillar-proof">
+        <span class="pillar-icon">📈</span>
+        <h3 class="pillar-name">محتوى الإثبات</h3>
+        <div class="pillar-percent">25%</div>
+        <p class="pillar-goal">الهدف: يبني الثقة والمصداقية</p>
+        <ul class="pillar-topics">
+          <li>عدد الطلبات الواصلة كل ساعة (live updates)</li>
+          <li>كواليس اختيار الشريك الأول</li>
+          <li>قبل وبعد — منصة صانع محتوى بنيناها</li>
+          <li>شهادة شريك عن تجربته مع HBS</li>
+          <li>أرقام مبيعات الأسبوع الأول لكورس جديد</li>
+          <li>رحلة الـ 3 شركاء من الصفر للمبيعات</li>
+          <li>dashboard حقيقي بأرقام المبيعات</li>
+        </ul>
+      </div>
+
+      <div class="pillar pillar-drama">
+        <span class="pillar-icon">🎭</span>
+        <h3 class="pillar-name">محتوى الدراما</h3>
+        <div class="pillar-percent">20%</div>
+        <p class="pillar-goal">الهدف: يجذب الانتباه ويكسر الـ Feed</p>
+        <ul class="pillar-topics">
+          <li>"رفضنا 97% من المتقدمين — وده السبب"</li>
+          <li>"صانع محتوى اتقدم 3 مرات وفشل"</li>
+          <li>"قلنا لا لـ 50K فولور — وهنقولك ليه"</li>
+          <li>"الاجتماع اللي رفضنا فيه متقدم بـ 100K"</li>
+          <li>"أصعب سؤال في المقابلة"</li>
+          <li>"النقاش الداخلي اللي حصل قبل القرار"</li>
+          <li>كواليس لحظة إعلان الـ Final 3</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <strong>⚖️ التوزيع المثالي:</strong> 30% ألم + 25% سلطة + 25% إثبات + 20% دراما. الدراما بتزيد لـ 35% في أسبوع الإطلاق ووقت الاختيار العلني.
+    </div>
+  </section>
+
+  <!-- FORMATS -->
+  <section class="section" id="formats">
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <div>
+        <h2 class="section-title">صيغ المحتوى بالتفصيل</h2>
+        <p class="section-sub">كل منصة ليها صيغة مختلفة — التفاصيل دي بتفرق</p>
+      </div>
+    </div>
+
+    <div class="types-grid">
+      <div class="type-card">
+        <span class="type-icon">🎬</span>
+        <h3 class="type-name">Reels — ريلز</h3>
+        <p class="type-format">15–60 ثانية | Instagram + TikTok</p>
+        <p class="type-desc">أول 3 ثواني = الـ Hook. بعدين الـ Value في وسط السريع. الـ CTA في الآخر. لازم يكون عندك Hook قاتل وإلا مش هيكمل حد.</p>
+      </div>
+      <div class="type-card">
+        <span class="type-icon">🎠</span>
+        <h3 class="type-name">Carousel — كاروسيل</h3>
+        <p class="type-format">7-10 شرائح | Instagram</p>
+        <p class="type-desc">الشريحة الأولى = Hook. كل شريحة ليها ايديا واحدة بس. الأخيرة دايما CTA. بيجيب Saves عالية = خوارزمية بتحبيه.</p>
+      </div>
+      <div class="type-card">
+        <span class="type-icon">📖</span>
+        <h3 class="type-name">Stories — ستوريز</h3>
+        <p class="type-format">كل ساعتين | الإطلاق</p>
+        <p class="type-desc">في أسبوع الإطلاق: تحديثات أرقام حية. Countdown sticker. Q&A. استطلاع رأي. مش بروموشن — محادثة حقيقية مع الجمهور.</p>
+      </div>
+      <div class="type-card">
+        <span class="type-icon">✍️</span>
+        <h3 class="type-name">Long-form Post</h3>
+        <p class="type-format">500-1500 كلمة | LinkedIn + Facebook</p>
+        <p class="type-desc">قصة شخصية في الأول. الـ value في النص. نهاية بسؤال يحفز التعليق. LinkedIn بيحب الـ Thought Leadership الطويل.</p>
+      </div>
+      <div class="type-card">
+        <span class="type-icon">🎙️</span>
+        <h3 class="type-name">Behind-the-Scenes</h3>
+        <p class="type-format">Raw Videos | All Platforms</p>
+        <p class="type-desc">فيديو خام من كواليس الاختيار، الاجتماعات، أو التنفيذ. الـ authenticity بيجيب Trust أكتر من أي إنتاج عالي.</p>
+      </div>
+      <div class="type-card">
+        <span class="type-icon">💬</span>
+        <h3 class="type-name">DM Campaigns</h3>
+        <p class="type-format">50-100 DM يومي | Instagram + LinkedIn</p>
+        <p class="type-desc">رسايل personalized بالاسم والمجال. مش copy-paste عشوائي. الهدف فتح محادثة — مش البيع من أول رسالة.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOOKS BANK -->
+  <section class="section" id="hooks">
+    <div class="section-header">
+      <div class="section-num">03</div>
+      <div>
+        <h2 class="section-title">بنك الـ Hooks الكامل</h2>
+        <p class="section-sub">أول 3 ثواني بتقرر 80% من نجاح المحتوى</p>
+      </div>
+    </div>
+
+    <div class="hooks-grid">
+      <div class="hook-card">
+        <span class="hook-type">🔥 LAUNCH HOOK</span>
+        <p class="hook-text">"هنموّل كورسك بالكامل... بس مش لكل الناس"</p>
+        <p class="hook-why">فضول + حجب معلومة + إيحاء بالتميّز = لازم يكمل الفيديو</p>
+      </div>
+      <div class="hook-card">
+        <span class="hook-type">💀 REJECTION HOOK</span>
+        <p class="hook-text">"ليه رفضنا 97% من المتقدمين؟"</p>
+        <p class="hook-why">الرقم الصادم + السؤال المفتوح = كل الناس عايزة تعرف السبب</p>
+      </div>
+      <div class="hook-card">
+        <span class="hook-type">💰 PAIN HOOK</span>
+        <p class="hook-text">"الكورس بتاعك ماشي يجيب 100 ألف أو صفر"</p>
+        <p class="hook-why">يمسّ الحلم والخوف في نفس الوقت — مش قادر تعدي</p>
+      </div>
+      <div class="hook-card">
+        <span class="hook-type">⏰ FOMO HOOK</span>
+        <p class="hook-text">"باب التقديم بيقفل بعد 6 ساعات — 400+ تقدموا"</p>
+        <p class="hook-why">إلحاح حقيقي + دليل اجتماعي = محرك قوي للتصرف فوري</p>
+      </div>
+      <div class="hook-card">
+        <span class="hook-type">🎯 EXCLUSION HOOK</span>
+        <p class="hook-text">"ده مش للجميع — لو عندك أقل من 5K متابع اوقف هنا"</p>
+        <p class="hook-why">الاستبعاد بيجذب أكتر من الترحيب — كلنا عايزين نثبت إننا مش الاستثناء</p>
+      </div>
+      <div class="hook-card">
+        <span class="hook-type">📊 NUMBER HOOK</span>
+        <p class="hook-text">"صانع محتوى عنده 12K متابع جاب 180,000 جنيه"</p>
+        <p class="hook-why">الرقم المحدد أصدق من "آلاف" — التحديد = مصداقية</p>
+      </div>
+      <div class="hook-card">
+        <span class="hook-type">😤 PROBLEM HOOK</span>
+        <p class="hook-text">"ليه الكورس بتاعك بيجيب صفر مبيعات رغم إن محتواك تمام؟"</p>
+        <p class="hook-why">السؤال اللي في بال الجمهور بالظبط — يحسس إنك بتكلمه هو</p>
+      </div>
+      <div class="hook-card">
+        <span class="hook-type">🏆 AUTHORITY HOOK</span>
+        <p class="hook-text">"بعد 3 كورسات أطلقناهم خلال 6 أشهر — ده اللي اتعلمناه"</p>
+        <p class="hook-why">تجربة حقيقية + نتيجة محددة + وعد بالمعلومة</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WEEKLY PLAN -->
+  <section class="section" id="weekly">
+    <div class="section-header">
+      <div class="section-num">04</div>
+      <div>
+        <h2 class="section-title">الخطة الأسبوعية التفصيلية</h2>
+        <p class="section-sub">12 أسبوع — كل أسبوع ليه ثيم وأهداف محددة</p>
+      </div>
+    </div>
+
+    <div class="week-grid">
+
+      <!-- WEEK 1 -->
+      <div class="week-card">
+        <div class="week-header">
+          <div>
+            <div class="week-label">الأسبوع 01</div>
+            <div class="week-theme">🔥 الـ Drop المفاجئ — انطلاق Chaos Engine</div>
+          </div>
+          <span class="week-phase">Phase 1: Awareness</span>
+        </div>
+        <div class="week-body">
+          <div class="days-grid">
+            <div class="day-item">
+              <div class="day-name">السبت</div>
+              <div class="day-type">🎬 ريلز إطلاق</div>
+              <div class="day-topic">"هنموّل كورسك بالكامل — بس مش لكل الناس"</div>
+              <div class="day-platform platform-ig">IG + TikTok</div>
+            </div>
+            <div class="day-item">
+              <div class="day-name">الأحد</div>
+              <div class="day-type">📖 ستوريز حية</div>
+              <div class="day-topic">تحديثات كل 2 ساعة: "وصلنا X طلب"</div>
+              <div class="day-platform platform-ig">Instagram Stories</div>
+            </div>
+            <div class="day-item">
+              <div class="day-name">الاثنين</div>
+              <div class="day-type">💼 LinkedIn</div>
+              <div class="day-topic">بوست طويل عن فلسفة الشراكة vs. الخدمة</div>
+              <div class="day-platform platform-li">LinkedIn</div>
+            </div>
+            <div class="day-item">
+              <div class="day-name">الثلاثاء</div>
+              <div class="day-type">🎭 ريلز دراما</div>
+              <div class="day-topic">"100 طلب في 6 ساعات — ده اللي حصل"</div>
+              <div class="day-platform platform-ig">IG + TikTok</div>
+            </div>
+            <div class="day-item">
+              <div class="day-name">الأربعاء</div>
+              <div class="day-type">🎠 كاروسيل</div>
+              <div class="day-topic">تقسيم المسؤوليات: HBS بتعمل / إنت بتعمل</div>
+              <div class="day-platform platform-ig">Instagram</div>
+            </div>
+            <div class="day-item">
+              <div class="day-name">الخميس</div>
+              <div class="day-type">⏰ إغلاق باب</div>
+              <div class="day-topic">"الباب بيقفل بكره الساعة 12 — آخر فرصة"</div>
+              <div class="day-platform platform-ig">All Platforms</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WEEK 2 -->
+      <div class="week-card">
+        <div class="week-header">
+          <div>
+            <div class="week-label">الأسبوع 02</div>
+            <div class="week-theme">🏆 الاختيار العلني — Top 20</div>
+          </div>
+          <span class="week-phase">Phase 1: Awareness</span>
+        </div>
+        <div class="week-body">
+          <div class="days-grid">
+            <div class="day-item">
+              <div class="day-name">السبت</div>
+              <div class="day-type">📊 نتايج الطلبات</div>
+              <div class="day-topic">"500+ طلب وصل — ده اللي شفناه"</div>
+              <div class="day-platform platform-ig">IG + TikTok</div>
+            </div>
+            <div class="day-item">
+              <div class="day-name">الأحد</div>
+              <div class="day-type">🎬 كواليس</div>
+              <div class="day-topic">فيديو من داخل الاجتماع بتاع الاختيار</div>
+              <div class="day-platform platform-ig">IG Stories + Reel</div>
+            </div>
+            <div class="day-item">
+              <div class="day-name">الاثنين</div>
+              <div class="day-type">📣 إعلان Top 20</div>
+              <div class="day-topic">"إعلان أسماء المتقدمين الـ 20 الأوائل"</div>
+              <div class="day-platform platform-ig">All Platforms</div>
+            </div>
+            <div class="day-item">
+              <div class="day-name">الثلاثاء</div>
+              <div class="day-type">💡 محتوى سلطة</div>
+              <div class="day-topic">"معيار الاختيار — ده اللي بنشوفه"</div>
+              <div class="day-platform platform-ig">IG + LinkedIn</div>
+            </div>
+            <div class="day-item">
+              <div class="day-name">الأربعاء</div>
+              <div class="day-type">💀 محتوى رفض</div>
+              <div class="day-topic">"ليه رفضنا 80% من المتقدمين رغم جمهورهم"</div>
+              <div class="day-platform platform-tt">TikTok + IG</div>
+            </div>
+            <div class="day-item">
+              <div class="day-name">الخميس</div>
+              <div class="day-type">🎯 DM Campaign</div>
+              <div class="day-topic">50+ DM personalized للـ Top 20</div>
+              <div class="day-platform platform-ig">IG + LinkedIn</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WEEK 3 -->
+      <div class="week-card">
+        <div class="week-header">
+          <div>
+            <div class="week-label">الأسبوع 03</div>
+            <div class="week-theme">🎯 المقابلات — Top 10 → Final 3</div>
+          </div>
+          <span class="week-phase">Phase 2: Consideration</span>
+        </div>
+        <div class="week-body">
+          <div class="days-grid">
+            <div class="day-item">
+              <div class="day-name">السبت</div>
+              <div class="day-type">📝 كاروسيل</div>
+              <div class="day-topic">"الأسئلة اللي بنسألها في المقابلة"</div>
+              <div class="day-platform platform-ig">Instagram</div>
+            </div>
+            <div class="day-item">
+              <div class="day-name">الأحد</div>
+              <div class="day-type">🎬 ريلز</div>
+              <div class="day-topic">"أكتر إجابة فاجأتنا في المقابلات"</div>
+              <div class="day-platform platform-ig">IG + TikTok</div>
+            </div>
+            <div class="day-item">
+              <div class="day-name">الاثنين</div>
+              <div class="day-type">📣 Top 10</div>
+              <div class="day-topic">إعلان الـ 10 الأوائل مع ملف كل واحد</div>
+              <div class="day-platform platform-ig">All Platforms</div>
+            </div>
+            <div class="day-item">
+              <div class="day-name">الثلاثاء</div>
+              <div class="day-type">🔥 محتوى ألم</div>
+              <div class="day-topic">"الـ 10 دول عندهم حاجة مش عند الباقيين"</div>
+              <div class="day-platform platform-ig">IG + TikTok</div>
+            </div>
+            <div class="day-item">
+              <div class="day-name">الأربعاء</div>
+              <div class="day-type">🎭 دراما</div>
+              <div class="day-topic">"اجتماع صعب — رفضنا متقدم بـ 90K فولور"</div>
+              <div class="day-platform platform-ig">IG + TikTok</div>
+            </div>
+            <div class="day-item">
+              <div class="day-name">الخميس</div>
+              <div class="day-type">🏆 Final 3</div>
+              <div class="day-topic">إعلان الـ 3 شركاء النهائيين — لحظة الـ Drop</div>
+              <div class="day-platform platform-ig">All Platforms</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WEEK 4-8 -->
+      <div class="week-card">
+        <div class="week-header">
+          <div>
+            <div class="week-label">الأسابيع 04–08</div>
+            <div class="week-theme">🔨 بناء الشراكة — رحلة الـ 3 شركاء</div>
+          </div>
+          <span class="week-phase">Phase 2: Building</span>
+        </div>
+        <div class="week-body">
+          <div class="days-grid">
+            <div class="day-item">
+              <div class="day-name">محتوى يومي</div>
+              <div class="day-type">🎬 Behind-the-Scenes</div>
+              <div class="day-topic">كواليس بناء المنصة، الجلسات، والقرارات</div>
+              <div class="day-platform platform-ig">IG + TikTok</div>
+            </div>
+            <div class="day-item">
+              <div class="day-name">أسبوعي</div>
+              <div class="day-type">📊 Progress Update</div>
+              <div class="day-topic">أرقام حقيقية من بناء كورس كل شريك</div>
+              <div class="day-platform platform-ig">All Platforms</div>
+            </div>
+            <div class="day-item">
+              <div class="day-name">أسبوعي</div>
+              <div class="day-type">💡 Educational</div>
+              <div class="day-topic">درس من كل مرحلة بناء الكورس</div>
+              <div class="day-platform platform-li">LinkedIn + IG</div>
+            </div>
+            <div class="day-item">
+              <div class="day-name">أسبوعي</div>
+              <div class="day-type">😤 Pain Content</div>
+              <div class="day-topic">تحديات واجهناها وإزاي حليناها</div>
+              <div class="day-platform platform-ig">IG + TikTok</div>
+            </div>
+            <div class="day-item">
+              <div class="day-name">شهري</div>
+              <div class="day-type">📈 Case Study</div>
+              <div class="day-topic">تقرير مفصل عن التقدم مع أرقام حقيقية</div>
+              <div class="day-platform platform-li">LinkedIn</div>
+            </div>
+            <div class="day-item">
+              <div class="day-name">مستمر</div>
+              <div class="day-type">📣 Tease الدورة القادمة</div>
+              <div class="day-topic">بناء قائمة انتظار للدورة 2</div>
+              <div class="day-platform platform-ig">All Platforms</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WEEK 9-12 -->
+      <div class="week-card">
+        <div class="week-header">
+          <div>
+            <div class="week-label">الأسابيع 09–12</div>
+            <div class="week-theme">🚀 إطلاق الكورسات — الـ 3 شركاء يبيعوا</div>
+          </div>
+          <span class="week-phase">Phase 3: Conversion</span>
+        </div>
+        <div class="week-body">
+          <div class="days-grid">
+            <div class="day-item">
+              <div class="day-name">الأسبوع 9</div>
+              <div class="day-type">🔥 Pre-launch Hype</div>
+              <div class="day-topic">كاونت داون + teaser للكورسات الـ 3</div>
+              <div class="day-platform platform-ig">All Platforms</div>
+            </div>
+            <div class="day-item">
+              <div class="day-name">الأسبوع 10</div>
+              <div class="day-type">🚀 Launch Day</div>
+              <div class="day-topic">إطلاق الـ 3 كورسات في نفس اليوم</div>
+              <div class="day-platform platform-ig">All Platforms</div>
+            </div>
+            <div class="day-item">
+              <div class="day-name">الأسبوع 11</div>
+              <div class="day-type">📊 Live Sales</div>
+              <div class="day-topic">أرقام المبيعات الحية — كل يوم تحديث</div>
+              <div class="day-platform platform-ig">IG Stories</div>
+            </div>
+            <div class="day-item">
+              <div class="day-name">الأسبوع 12</div>
+              <div class="day-type">🏆 Results & Proof</div>
+              <div class="day-topic">النتايج الكاملة — case study الأقوى</div>
+              <div class="day-platform platform-li">All Platforms</div>
+            </div>
+            <div class="day-item">
+              <div class="day-name">الأسبوع 12</div>
+              <div class="day-type">📣 الدورة 2 Drop</div>
+              <div class="day-topic">إعلان فتح باب الدورة الثانية فوراً</div>
+              <div class="day-platform platform-ig">All Platforms</div>
+            </div>
+            <div class="day-item">
+              <div class="day-name">مستمر</div>
+              <div class="day-type">💬 شهادات الطلاب</div>
+              <div class="day-topic">شهادات حقيقية من طلاب كل كورس</div>
+              <div class="day-platform platform-ig">IG + TikTok</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PHASES -->
+  <section class="section" id="phases">
+    <div class="section-header">
+      <div class="section-num">05</div>
+      <div>
+        <h2 class="section-title">مراحل التنفيذ</h2>
+        <p class="section-sub">3 مراحل — كل مرحلة ليها هدف وكيبيآيهات واضحة</p>
+      </div>
+    </div>
+
+    <div class="phases">
+      <div class="phase-item">
+        <div class="phase-line"><div class="phase-dot"></div><div class="phase-connector"></div></div>
+        <div class="phase-content">
+          <p class="phase-period">PHASE 01 · الأسبوع 1-4</p>
+          <h3 class="phase-name">🔥 Awareness & The Drop</h3>
+          <ul class="phase-tasks">
+            <li>إطلاق حملة الـ Controlled Chaos</li>
+            <li>تشغيل حملات الـ Awareness على Meta + TikTok</li>
+            <li>بناء Retargeting Audiences</li>
+            <li>جمع 500+ طلب تقديم</li>
+            <li>الاختيار العلني: Top 20 → Top 10 → Final 3</li>
+          </ul>
+          <div class="phase-kpis">
+            <span class="kpi-badge">500+ طلب</span>
+            <span class="kpi-badge">100K+ Reach</span>
+            <span class="kpi-badge">CPV &lt; $0.02</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-item">
+        <div class="phase-line"><div class="phase-dot"></div><div class="phase-connector"></div></div>
+        <div class="phase-content">
+          <p class="phase-period">PHASE 02 · الأسبوع 5-8</p>
+          <h3 class="phase-name">🔨 Building & Proof Content</h3>
+          <ul class="phase-tasks">
+            <li>بناء منصات الـ 3 شركاء</li>
+            <li>محتوى يومي Behind-the-Scenes</li>
+            <li>حملات Consideration + Retargeting</li>
+            <li>بناء قائمة انتظار الدورة الثانية</li>
+            <li>Nurture Sequence للمتقدمين الرافضين</li>
+          </ul>
+          <div class="phase-kpis">
+            <span class="kpi-badge">3 منصات جاهزة</span>
+            <span class="kpi-badge">200+ Waitlist</span>
+            <span class="kpi-badge">Engagement Rate 5%+</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-item">
+        <div class="phase-line"><div class="phase-dot"></div><div class="phase-connector"></div></div>
+        <div class="phase-content">
+          <p class="phase-period">PHASE 03 · الأسبوع 9-12</p>
+          <h3 class="phase-name">🚀 Launch & Conversion</h3>
+          <ul class="phase-tasks">
+            <li>إطلاق الـ 3 كورسات</li>
+            <li>حملات Conversion مكثفة</li>
+            <li>محتوى live sales numbers</li>
+            <li>جمع شهادات الطلاب</li>
+            <li>Drop الدورة الثانية فوراً</li>
+          </ul>
+          <div class="phase-kpis">
+            <span class="kpi-badge">CPL &lt; $5</span>
+            <span class="kpi-badge">Conversion 15%+</span>
+            <span class="kpi-badge">Revenue Target</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KPIS -->
+  <section class="section" id="kpis">
+    <div class="section-header">
+      <div class="section-num">06</div>
+      <div>
+        <h2 class="section-title">مقاييس النجاح — KPIs</h2>
+        <p class="section-sub">الأرقام اللي بتحدد نجاح أو فشل كل مرحلة</p>
+      </div>
+    </div>
+
+    <table class="format-table">
+      <thead>
+        <tr>
+          <th>المقياس</th>
+          <th>المرحلة</th>
+          <th>الهدف</th>
+          <th>الأداة</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>عدد الطلبات</td><td>Phase 1</td><td>500+ طلب</td><td>Form Analytics</td></tr>
+        <tr><td>Reach العضوي</td><td>Phase 1</td><td>50K+</td><td>Meta Insights</td></tr>
+        <tr><td>CPV (Cost per View)</td><td>Phase 1</td><td>أقل من $0.02</td><td>Meta Ads Manager</td></tr>
+        <tr><td>Engagement Rate</td><td>Phase 1-2</td><td>5%+</td><td>All Platforms</td></tr>
+        <tr><td>DM Response Rate</td><td>Phase 1</td><td>15%+ (IG) | 20%+ (LI)</td><td>Manual Tracking</td></tr>
+        <tr><td>Landing Page CVR</td><td>Phase 1-3</td><td>15%+</td><td>Google Analytics</td></tr>
+        <tr><td>CPL (Cost per Lead)</td><td>Phase 3</td><td>أقل من $5</td><td>Meta Ads</td></tr>
+        <tr><td>Email Open Rate</td><td>Phase 2-3</td><td>35%+</td><td>Email Platform</td></tr>
+        <tr><td>WhatsApp Reply Rate</td><td>Phase 2-3</td><td>60%+</td><td>Manual</td></tr>
+        <tr><td>Waitlist Size</td><td>Phase 2</td><td>200+ لكل دورة جاية</td><td>Form Analytics</td></tr>
+        <tr><td>Rejected → LMS CVR</td><td>Phase 3</td><td>40%</td><td>CRM</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+</div>
+
+<footer style="position:relative;z-index:1;text-align:center;padding:40px 24px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;">
+  <p>HBS Group · <a href="https://hbs-group.xyz" target="_blank" style="color:var(--gold);text-decoration:none">hbs-group.xyz</a> · <a href="index.html" style="color:var(--gold);text-decoration:none">← رجوع للرئيسية</a></p>
+</footer>
+
+</body>
+</html>
